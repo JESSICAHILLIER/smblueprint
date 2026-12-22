@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Pitch Edit download | Plump Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE3;
+    --dark: #2B1D14;
+    --pink: #8B5E3C;
+    --pink-light: #C9A876;
+    --warm-grey: #8A7660;
+    --cta: #8B5E3C;
+    --cta-hover: #6E4A2F;
+    --pink-border: rgba(139,94,60,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+  .bar {
+    background: var(--dark);
+    color: var(--pink-light);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 64px 24px 48px; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 500;
+    margin-bottom: 16px;
+    padding: 6px 18px;
+    border: 1px solid var(--pink);
+    border-radius: 2px;
+  }
+  h1, h2 { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.12; }
+  h1 { font-size: clamp(34px, 6vw, 48px); margin-bottom: 12px; }
+  h1 em, h2 em { font-style: italic; color: var(--pink); }
+  .sub { font-size: 15px; color: var(--warm-grey); margin-bottom: 28px; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--pink-border);
+    border-radius: 6px;
+    padding: 28px 24px;
+    box-shadow: 0 4px 24px rgba(43,29,20,0.06);
+    margin-bottom: 22px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--cta);
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--cta-hover); }
+  .note { font-size: 13px; color: var(--warm-grey); margin-top: 16px; }
+  .bridge { background: var(--dark); color: var(--cream); }
+  .bridge h2 { color: var(--cream); margin-bottom: 10px; }
+  .bridge p { color: rgba(245,239,227,0.78); margin-bottom: 18px; }
+  .bridge .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--pink-light);
+    color: var(--pink-light);
+    padding: 14px 22px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-right: 10px;
+    margin-bottom: 8px;
+  }
+  .hidden { display: none; }
+  .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--dark); color: white; padding: 14px 24px; display: flex; align-items: center; justify-content: center; gap: 12px; z-index: 900; font-size: 13px; }
+  .sticky-bar a { color: var(--pink-light); font-weight: 500; text-decoration: none; }
+  .legal-site-footer { background: #2B1D14; color: #F5EFE3; padding: 34px 22px 90px; }
+  .legal-footer-inner { max-width: 980px; margin: 0 auto; text-align: center; }
+  .legal-footer-company, .legal-footer-contact { font-size: 12px; line-height: 1.65; color: rgba(245,239,227,.78); margin-bottom: 10px; }
+  .legal-site-footer a { color: #C9A876; text-decoration: none; }
+  .legal-footer-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 12px 0; }
+  .legal-footer-copy { font-size: 10.5px; color: rgba(245,239,227,.45); }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J15RNQ3F1F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J15RNQ3F1F');
+</script>
+</head>
+<body>
+<div class="bar">THE PITCH EDIT | INSTANT PDF DOWNLOAD</div>
+<div class="wrap">
+  <div id="loading-state">
+    <span class="eyebrow">Checking your payment</span>
+    <h1>One moment, please.</h1>
+    <p class="sub">We are confirming your payment so your download can be prepared.</p>
+  </div>
+
+  <div id="success-state" class="hidden">
+    <span class="eyebrow">Payment confirmed</span>
+    <h1>Your copy of The Pitch Edit is <em>ready</em></h1>
+    <p class="sub" id="success-copy">Thank you. Your 30-page UAE UGC pitch guide is ready to download.</p>
+    <div class="card">
+      <a class="btn-primary" id="download-btn" href="#">Download The Pitch Edit</a>
+      <p class="note">A Stripe receipt has been sent to your email. If the download does not start, use the button again or message Jess on WhatsApp.</p>
+    </div>
+  </div>
+
+  <div id="fallback-state" class="hidden">
+    <span class="eyebrow">Download unavailable</span>
+    <h1>We could not confirm this <em>download</em></h1>
+    <p class="sub">This page needs a successful Pitch Edit payment. If you have already paid, return to checkout or message Jess and she will help.</p>
+    <div class="card">
+      <a class="btn-primary" href="/pitch-edit">Back to The Pitch Edit</a>
+      <p class="note">Need help? Message Jess on <a href="https://wa.me/971505768318" style="color:var(--pink);">WhatsApp</a>.</p>
+    </div>
+  </div>
+
+  <div class="card bridge" id="bridge-card">
+    <span class="eyebrow" style="color:var(--pink-light);border-color:var(--pink-light);">January 2027 intake</span>
+    <h2>Ready to build the <em style="color:var(--pink-light);">full business?</em></h2>
+    <p>The Dubai Social Media Blueprint is the fuller path: UGC and SMM training, personalised feedback, weekly coaching, and The Dubai Brand Briefs Board. The January 2027 intake is now open.</p>
+    <a class="btn-outline" href="/smblueprint">Explore the Blueprint</a>
+    <a class="btn-outline" href="https://wa.me/971505768318" target="_blank" rel="noopener">Message Jess on WhatsApp</a>
+  </div>
+</div>
+
+<div class="sticky-bar">
+  <span>Need help with your download?</span>
+  <a href="https://wa.me/971505768318" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
+
+<footer class="legal-site-footer">
+  <div class="legal-footer-inner">
+    <div class="legal-footer-company">
+      <strong>JH Marketing Services FZE</strong><br>
+      The Pitch Edit is a digital guide operated by JH Marketing Services FZE, licensed by Ajman Free Zones Authority, United Arab Emirates. Licence No. 57338.
+    </div>
+    <div class="legal-footer-contact">
+      Customer support: <a href="mailto:hello@plumpmarketing.co.uk">hello@plumpmarketing.co.uk</a> · <a href="https://wa.me/971505768318" rel="noopener" target="_blank">+971 50 576 8318</a>
+    </div>
+    <nav class="legal-footer-links" aria-label="Legal and support">
+      <a href="/contact">Contact</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/refund-policy">Refund &amp; Cancellation Policy</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </nav>
+    <div class="legal-footer-copy">© 2026 JH Marketing Services FZE. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  (async function verifyPurchase() {
+    const params = new URLSearchParams(window.location.search);
+    const paymentIntent = params.get('payment_intent');
+    const loading = document.getElementById('loading-state');
+    const success = document.getElementById('success-state');
+    const fallback = document.getElementById('fallback-state');
+
+    function showFallback() {
+      loading.classList.add('hidden');
+      success.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    }
+
+    if (!paymentIntent) {
+      showFallback();
+      return;
+    }
+
+    try {
+      const response = await fetch('/.netlify/functions/download-pitch-edit?mode=verify&payment_intent=' + encodeURIComponent(paymentIntent));
+      const data = await response.json();
+      if (!response.ok || !data.valid) {
+        showFallback();
+        return;
+      }
+
+      const downloadUrl = '/.netlify/functions/download-pitch-edit?payment_intent=' + encodeURIComponent(paymentIntent);
+      document.getElementById('download-btn').href = downloadUrl;
+      if (data.name) {
+        document.getElementById('success-copy').textContent = 'Thank you, ' + data.name + '. Your 30-page UAE UGC pitch guide is ready to download.';
+      }
+      if (data.email) {
+        document.querySelector('#success-state .note').textContent = 'A Stripe receipt has been sent to ' + data.email + '. If the download does not start, use the button again or message Jess on WhatsApp.';
+      }
+      loading.classList.add('hidden');
+      fallback.classList.add('hidden');
+      success.classList.remove('hidden');
+      gtag('event', 'purchase', { currency: 'AED', value: 135, items: [{ item_name: 'The Pitch Edit' }] });
+    } catch (err) {
+      showFallback();
+    }
+  })();
+</script>
+</body>
+</html>

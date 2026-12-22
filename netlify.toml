@@ -4,3 +4,13 @@
 [build.environment]
   SECRETS_SCAN_OMIT_KEYS = "SITE_URL,TAMARA_API_BASE"
   SECRETS_SCAN_OMIT_PATHS = "*.JPG,*.jpg,*.JPEG,*.jpeg"
+
+[functions]
+  included_files = ["netlify/functions/assets/**"]
+
+# Keep bundled function assets off the public site. Live functions stay at /.netlify/functions/.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 404
+  force = true
