@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're In! — The Dubai SMM Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J15RNQ3F1F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J15RNQ3F1F');
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '987070723936120');
+fbq('track', 'PageView');
+fbq('track', 'Purchase', { currency: 'AED', value: 3500 });
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=987070723936120&ev=PageView&noscript=1"/></noscript>
+<style>
+  :root {
+    --cream: #FDF7F9;
+    --dark: #1A0D12;
+    --pink: #D4507A;
+    --pink-light: #F0A0BC;
+    --warm-grey: #8B6070;
+    --accent: #E8759A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .bar {
+    background: var(--dark);
+    color: var(--pink-light);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .wrap {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+    text-align: center;
+  }
+
+  /* ── TICK ICON ── */
+  .tick-wrap {
+    width: 72px;
+    height: 72px;
+    background: rgba(212,80,122,0.08);
+    border: 2px solid rgba(212,80,122,0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .tick-wrap svg { color: var(--pink); }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 500;
+    margin-bottom: 16px;
+    padding: 6px 18px;
+    border: 1px solid var(--pink);
+    border-radius: 2px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    color: var(--dark);
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  h1 em { font-style: italic; color: var(--pink); }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--warm-grey);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── ACCESS BOX ── */
+  .access-box {
+    background: var(--dark);
+    color: var(--pink-light);
+    border-radius: 6px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    text-align: center;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .access-box .access-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink-light);
+    opacity: 0.7;
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .access-box .access-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .access-box .access-sub {
+    font-size: 13px;
+    color: rgba(240,160,188,0.7);
+    font-weight: 300;
+  }
+
+  /* ── STEPS ── */
+  .steps {
+    text-align: left;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+
+  .steps-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-grey);
+    font-weight: 500;
+    margin-bottom: 20px;
+    text-align: center;
+    display: block;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(139,96,112,0.12);
+  }
+
+  .step:first-of-type { border-top: 1px solid rgba(139,96,112,0.12); }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    background: rgba(212,80,122,0.08);
+    border: 1px solid rgba(212,80,122,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--pink);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-content h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .step-content p {
+    font-size: 13px;
+    color: var(--warm-grey);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── JESS NOTE ── */
+  .jess-note {
+    background: white;
+    border: 1px solid rgba(212,80,122,0.15);
+    border-radius: 6px;
+    padding: 28px;
+    text-align: left;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 16px rgba(26,13,18,0.05);
+    animation: fadeUp 0.6s 0.6s ease both;
+  }
+
+  .jess-note .note-from {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 500;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .jess-note p {
+    font-size: 14px;
+    color: var(--warm-grey);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .jess-note p strong {
+    color: var(--dark);
+    font-weight: 500;
+  }
+
+  /* ── INSTAGRAM LINK ── */
+  .ig-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--pink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border: 1px solid rgba(212,80,122,0.3);
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s;
+    animation: fadeUp 0.6s 0.7s ease both;
+  }
+
+  .ig-link:hover {
+    background: var(--pink);
+    color: white;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: rgba(139,96,112,0.4);
+    letter-spacing: 0.05em;
+    border-top: 1px solid rgba(139,96,112,0.12);
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">The Dubai SMM Blueprint</div>
+
+<div class="wrap">
+
+  <!-- Tick -->
+  <div class="tick-wrap">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+
+  <span class="eyebrow">Payment confirmed 🖤</span>
+  <h1>You're <em>officially</em> in.</h1>
+  <p class="hero-sub">Welcome to the May Cohort of the Dubai SMM Blueprint. We are so excited to have you — this is the start of something big.</p>
+
+  <!-- Access time box -->
+  <div class="access-box">
+    <span class="access-label">Your course access</span>
+    <div class="access-time">Monday 4th May · 9am</div>
+    <p class="access-sub">You'll receive your course link by email — check your inbox from 9am Dubai time</p>
+  </div>
+
+  <!-- What to do now -->
+  <span class="steps-label">In the meantime — here's what to do</span>
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Check your email on Monday morning</h3>
+        <p>Your course access link will land in your inbox by 9am on Monday 4th May. Check your spam folder too just in case.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Start working through the course at your own pace</h3>
+        <p>Once you're in, dive straight into the modules. Go at whatever pace works for you — there's no rush and you have lifetime access to everything.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Introduce yourself in the community</h3>
+        <p>Drop a message in the private community, say hello and tell everyone a little about yourself. This is your cohort — get to know each other!</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Watch out for the first live call announcement</h3>
+        <p>Jess will be announcing the Week 1 live call date very soon — keep an eye on the community and your emails so you don't miss it.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Note from Jess -->
+  <div class="jess-note">
+    <span class="note-from">A note from Jess 🖤</span>
+    <p>I am <strong>so excited</strong> to have you in the May Cohort. You made the decision to bet on yourself and that is everything. See you on Monday — we're going to build something incredible together. Any questions before then, you know where I am. 🖤</p>
+  </div>
+
+  <!-- Instagram -->
+  <a href="https://instagram.com/jessfromplump" target="_blank" class="ig-link">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    Follow @jessfromplump for updates
+  </a>
+
+</div>
+
+<footer>
+  © 2026 Jess · The Dubai SMM Blueprint · Questions? DM <a href="https://instagram.com/jessfromplump" style="color:var(--pink);text-decoration:none;">@jessfromplump</a> on Instagram
+</footer>
+
+</body>
+</html>

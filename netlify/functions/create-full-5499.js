@@ -1,0 +1,55 @@
+// The Dubai SMM Blueprint: Pay in Full, AED 5,499 today.
+// Called by payment.html (plan "full"). Uses the STRIPE_SECRET_KEY env variable.
+// automatic_payment_methods lets Apple Pay and Google Pay show on supported devices.
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY, { apiVersion: '2024-06-20' });
+
+// Pay-in-full price, used for reporting in Stripe
+const LOOKUP_KEY = 'blueprint-full-5499';
+const PRICE_SETUP = { currency: 'aed', unit_amount: 549900, product_data: { name: 'The Dubai SMM Blueprint, Pay in Full' } };
+
+// Finds this price in whichever Stripe account STRIPE_SECRET_KEY belongs to, using its
+// lookup key, and creates it there the first time it is needed. No account-specific IDs
+// are hard-coded, so switching Stripe accounts only needs the Netlify keys changing.
+async function getPrice() {
+  const find = async () => (await stripe.prices.list({ lookup_keys: [LOOKUP_KEY], active: true, limit: 1 })).data[0];
+  const found = await find();
+  if (found) return found;
+  try {
+    return await stripe.prices.create({ ...PRICE_SETUP, lookup_key: LOOKUP_KEY });
+  } catch (err) {
+    const retry = await find(); // another checkout may have just created it
+    if (retry) return retry;
+    throw err;
+  }
+}
+
+const json = (statusCode, body) => ({ statusCode, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
+
+  try {
+    const { name, email } = JSON.parse(event.body || '{}');
+    if (!name || !email) return json(400, { error: 'Please enter your name and email address.' });
+
+    const existing = await stripe.customers.list({ email, limit: 1 });
+    const customer = existing.data[0] || await stripe.customers.create({ name, email });
+
+    const price = await getPrice();
+
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount: 549900, // AED 5,499.00
+      currency: 'aed',
+      customer: customer.id,
+      receipt_email: email,
+      description: 'The Dubai SMM Blueprint, pay in full (AED 5,499)',
+      automatic_payment_methods: { enabled: true },
+      metadata: { product: 'dubai-smm-blueprint', product_id: price.product, price_id: price.id, plan: 'full', offer: 'oct26-5499', customer_name: name },
+    });
+
+    return json(200, { clientSecret: paymentIntent.client_secret });
+  } catch (err) {
+    console.error(err);
+    return json(500, { error: 'Unable to load checkout. Please refresh or message Jess on WhatsApp.' });
+  }
+};
