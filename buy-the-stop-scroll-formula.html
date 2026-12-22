@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Your Order — The Stop-Scroll Formula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown-950:#1c120b;
+    --brown-800:#3c2415;
+    --brown-700:#4f3018;
+    --brown-500:#8a6237;
+    --beige-100:#f4ecdd;
+    --beige-50:#faf6ec;
+    --gold-500:#b78a4d;
+    --gold-300:#d9b985;
+    --ink:#241813;
+    --serif:'Fraunces', serif;
+    --sans:'Jost', sans-serif;
+    --stripe-url:'https://buy.stripe.com/4gMaEY4jwaaca81ftI4F207';
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--beige-50);
+    line-height:1.6;
+  }
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  h1,h2,h3{font-family:var(--serif); font-weight:500; color:var(--brown-950); line-height:1.15;}
+
+  /* TOP BAR */
+  .topbar{
+    background:var(--brown-950);
+    padding:16px 0;
+  }
+  .topbar .wrap{
+    max-width:1100px; margin:0 auto; padding:0 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{font-family:var(--serif); color:var(--beige-50); font-size:1.05rem;}
+  .logo span{color:var(--gold-300);}
+  .lock-note{
+    display:flex; align-items:center; gap:8px;
+    color:#c9a875; font-size:0.78rem; letter-spacing:.03em;
+  }
+
+  /* HERO STRIP */
+  .hero-strip{
+    background:var(--beige-100);
+    padding:44px 0 38px;
+    text-align:center;
+  }
+  .hero-strip .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  .hero-strip h1{font-size:clamp(1.6rem, 3.2vw, 2.1rem); margin-bottom:14px;}
+  .hero-strip p{color:var(--brown-700); font-size:1rem; margin-bottom:26px;}
+  .trust-row{
+    display:flex; justify-content:center; gap:34px; flex-wrap:wrap;
+  }
+  .trust-row .item{
+    font-size:0.88rem; color:var(--brown-800); font-weight:500;
+    display:flex; align-items:center; gap:8px;
+  }
+
+  /* MAIN GRID */
+  .main{
+    max-width:1100px; margin:0 auto; padding:56px 24px 90px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:56px;
+    align-items:start;
+  }
+
+  .section-title{
+    font-family:var(--sans);
+    font-size:0.75rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold-500);
+    font-weight:500;
+    margin-bottom:16px;
+  }
+
+  .recap-list{margin-bottom:40px;}
+  .recap-list li{
+    display:flex; gap:14px;
+    padding:14px 0;
+    border-top:1px solid rgba(60,36,21,0.1);
+    font-size:0.98rem;
+    color:var(--brown-800);
+  }
+  .recap-list li:first-child{border-top:none;}
+  .recap-list .tick{
+    color:var(--gold-500); font-weight:600; flex-shrink:0;
+  }
+
+  .proof-mini{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;
+    margin-bottom:40px;
+  }
+  .proof-mini figure{
+    border-radius:8px; overflow:hidden;
+    border:1px solid rgba(60,36,21,0.1);
+    box-shadow:0 10px 24px -14px rgba(28,18,11,0.3);
+  }
+  .proof-mini img{display:block; width:100%; height:auto;}
+
+  .guarantee{
+    background:var(--beige-100);
+    border-radius:8px;
+    padding:26px 28px;
+    display:flex; gap:16px; align-items:flex-start;
+  }
+  .guarantee .icon{font-size:1.6rem; flex-shrink:0;}
+  .guarantee p{font-size:0.92rem; color:var(--brown-700); margin:0;}
+  .guarantee strong{color:var(--brown-950); display:block; margin-bottom:4px; font-family:var(--serif); font-size:1.02rem;}
+
+  /* ORDER CARD */
+  .order-card{
+    position:sticky; top:24px;
+    background:var(--brown-950);
+    color:var(--beige-50);
+    border-radius:10px;
+    padding:34px 30px;
+    border:1px solid rgba(217,185,133,0.25);
+  }
+  .order-card .product-row{
+    display:flex; align-items:center; gap:16px;
+    padding-bottom:22px;
+    border-bottom:1px solid rgba(217,185,133,0.18);
+    margin-bottom:22px;
+  }
+  .product-thumb{
+    width:56px; height:56px; border-radius:8px; flex-shrink:0;
+    background:linear-gradient(155deg, var(--gold-500), var(--brown-700));
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif); color:var(--brown-950); font-size:1.3rem;
+  }
+  .product-name{font-family:var(--serif); font-size:1.05rem; margin-bottom:4px; color:var(--beige-50);}
+  .product-sub{font-size:0.8rem; color:#a88b64;}
+
+  .price-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.92rem; color:#d8c7ae;
+    padding:8px 0;
+  }
+  .price-row s{color:#8a6237; margin-right:6px;}
+  .price-row.total{
+    border-top:1px solid rgba(217,185,133,0.18);
+    margin-top:10px; padding-top:16px;
+    font-size:1rem; color:var(--beige-50); font-weight:500;
+  }
+  .price-row.total .amount{
+    font-family:var(--serif); color:var(--gold-300); font-size:1.5rem;
+  }
+
+  .btn-complete{
+    display:block; width:100%; text-align:center;
+    background:var(--gold-500); color:var(--brown-950);
+    font-family:var(--sans); font-weight:600; font-size:1rem;
+    letter-spacing:.03em; text-transform:uppercase;
+    padding:18px; border-radius:6px;
+    margin:24px 0 14px;
+    transition:background .25s ease, transform .25s ease;
+    border:none; cursor:pointer;
+  }
+  .btn-complete:hover{background:var(--gold-300); transform:translateY(-2px);}
+
+  .secure-note{
+    text-align:center; font-size:0.78rem; color:#a88b64;
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin-bottom:22px;
+  }
+
+  .pay-icons{
+    display:flex; justify-content:center; gap:10px; margin-bottom:22px;
+  }
+  .pay-icons span{
+    border:1px solid rgba(217,185,133,0.3);
+    border-radius:4px; padding:6px 10px;
+    font-size:0.68rem; letter-spacing:.03em;
+    color:#c9a875; text-transform:uppercase;
+  }
+
+  .fine-print{
+    font-size:0.74rem; color:#8a6237; text-align:center; line-height:1.6;
+  }
+  .fine-print a{color:#c9a875; text-decoration:underline;}
+
+  footer{
+    background:var(--brown-950);
+    color:#a88b64;
+    padding:34px 0;
+    text-align:center;
+    font-size:0.8rem;
+  }
+  footer a{color:#c79b6f; margin:0 8px;}
+
+  @media (max-width: 860px){
+    .main{grid-template-columns:1fr; gap:40px; padding-top:40px;}
+    .order-card{position:static;}
+    .proof-mini{grid-template-columns:1fr 1fr;}
+    .trust-row{gap:18px 24px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo">Stop the <span>Scroll</span> Formula</div>
+    <div class="lock-note">🔒 Secure checkout</div>
+  </div>
+</div>
+
+<div class="hero-strip">
+  <div class="wrap">
+    <h1>You're one step away from a system for content people actually stop for.</h1>
+    <p>Complete your order below to get instant access to the training, the workbook, the 12 Reel formats and the quick-reference guide.</p>
+    <div class="trust-row">
+      <div class="item">⚡ Instant access</div>
+      <div class="item">📱 Start posting today</div>
+      <div class="item">💛 AED 490 of value for AED 99</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div>
+    <div class="section-title">What you're getting today</div>
+    <ul class="recap-list">
+      <li><span class="tick">✓</span> The complete Stop-Scroll method, the training that teaches you how to find the tension in any idea before you write the hook</li>
+      <li><span class="tick">✓</span> One companion workbook, so you finish with a real piece of content, not just notes</li>
+      <li><span class="tick">✓</span> 12 done-for-you Reel formats, 4 to sell, 4 to teach, 4 to connect, each with two formulas and a worked example</li>
+      <li><span class="tick">✓</span> How the same principles transfer across Reels, Stories and carousels</li>
+      <li><span class="tick">✓</span> Your Stop-Scroll quick-reference guide, for the days you don't want to rewatch the training</li>
+    </ul>
+
+    <div class="section-title">Results from people already using it</div>
+    <div class="proof-mini">
+      <figure><img src="images/IMG_4699.jpg" alt="Testimonial about bookings from a reel"></figure>
+      <figure><img src="images/IMG_4696.jpg" alt="Testimonial about views increasing"></figure>
+      <figure><img src="images/IMG_4685.jpg" alt="134,447 views on a reel"></figure>
+    </div>
+
+    <div class="guarantee">
+      <div class="icon">💬</div>
+      <p><strong>Questions before you buy?</strong>This is a digital product, so access is instant the moment your payment goes through. Due to the nature of digital delivery, all sales are final.</p>
+    </div>
+  </div>
+
+  <div class="order-card">
+    <div class="product-row">
+      <div class="product-thumb">SS</div>
+      <div>
+        <div class="product-name">The Stop-Scroll Formula</div>
+        <div class="product-sub">1x training + workbook + bonuses</div>
+      </div>
+    </div>
+
+    <div class="price-row"><span>The Stop-Scroll Formula</span><span><s>AED 490</s> AED 99</span></div>
+    <div class="price-row"><span>Sales tax</span><span>AED 0</span></div>
+    <div class="price-row total"><span>Today's payment</span><span class="amount">AED 99</span></div>
+
+    <a class="btn-complete" href="https://buy.stripe.com/4gMaEY4jwaaca81ftI4F207">Complete Order</a>
+
+    <div class="secure-note">🔒 Payments securely processed by Stripe</div>
+
+    <div class="pay-icons">
+      <span>Card</span>
+      <span>Apple Pay</span>
+      <span>Google Pay</span>
+    </div>
+
+    <div class="fine-print">
+      By completing your order you agree to our <a href="#">terms &amp; conditions</a> and <a href="#">refund policy</a>.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>Powered by Stripe · © 2026 Dubai SMM Blueprint</div>
+  <div style="margin-top:10px;">
+    <a href="#">Privacy Policy</a> · <a href="#">Terms &amp; Conditions</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+[build]
+  functions = "netlify/functions"
+
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SITE_URL,TAMARA_API_BASE"
+  SECRETS_SCAN_OMIT_PATHS = "*.JPG,*.jpg,*.JPEG,*.jpeg"
