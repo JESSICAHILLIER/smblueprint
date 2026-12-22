@@ -701,7 +701,7 @@
   .faq-icon { color: var(--pink); font-size: 1.1rem; transition: transform 0.3s; flex-shrink: 0; }
   .faq-item.active .faq-icon { transform: rotate(45deg); }
   .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
-  .faq-a.open { max-height: 300px; }
+  .faq-a.open { max-height: 520px; }
   .faq-a-inner { padding: 0 28px 22px; font-size: 14px; color: var(--warm-grey); line-height: 1.8; }
 
   /* ── URGENCY ── */
@@ -865,7 +865,7 @@ function trackBlueprintCheckout(locationName) {
 @media(max-width:640px){.legal-footer-links{gap:10px 16px}.legal-site-footer{padding-bottom:82px}}
 </style>
 <style id="focused-sales-page">
-.hero {min-height:82vh;} .hero .sub {max-width:680px;color:rgba(245,239,227,.75);} .hero h1 {max-width:900px;}
+.hero {min-height:82vh;padding-bottom:88px;} .hero .sub {max-width:680px;color:rgba(245,239,227,.75);} .hero h1 {max-width:900px;} .hero-cta {position:relative;z-index:2;} .scroll-hint {pointer-events:none;}
 .problem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}.problem-grid>div{background:var(--cream);padding:18px 20px;color:var(--dark);font-size:14px;line-height:1.6;border-left:2px solid var(--pink-light)}
 .blueprint-pack{margin-top:36px}.pack-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pack-panel,.pack-wide{background:white;border:1px solid var(--pink-border);padding:30px;border-radius:3px}.pack-panel h3,.pack-wide h3{font-family:'Cormorant Garamond',serif;color:var(--dark);font-size:1.8rem;line-height:1.15;margin:8px 0 12px}.pack-panel p,.pack-wide p{font-size:14px;margin:0 0 12px}.pack-panel ul{padding-left:19px;margin-top:16px}.pack-panel li{font-size:13.5px;color:var(--dark);line-height:1.7;margin-bottom:10px}.pack-kicker{font-size:10px;letter-spacing:.12em;font-weight:600;color:var(--pink);text-transform:uppercase}.pack-wide{margin-top:14px}.pack-wide strong{color:var(--dark)}.pack-support{background:var(--dark)}.pack-support h3{color:var(--cream)}.pack-support .pack-kicker{color:var(--pink-light)}.support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}.support-grid>div{border:1px solid rgba(201,168,118,.25);padding:18px}.support-grid strong{display:block;color:var(--cream);font-size:14px;margin-bottom:8px}.support-grid span{display:block;color:rgba(245,239,227,.72);font-size:13px;line-height:1.55}.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 16px;margin-top:16px}.resource-grid span{font-size:13px;color:var(--dark)}.pack-action{text-align:center;margin-top:26px}.pack-action p{font-size:15px;color:var(--dark);margin:0 auto 20px;max-width:620px}.pack-action span{display:block;font-size:12px;color:var(--warm-grey);margin-top:12px}
 @media(max-width:680px){.pack-columns,.problem-grid,.support-grid,.resource-grid{grid-template-columns:1fr}.pack-panel,.pack-wide{padding:23px}.hero{min-height:auto}}
@@ -885,27 +885,75 @@ function trackBlueprintCheckout(locationName) {
 .pitch-edit-card p{font-size:14px;color:var(--warm-grey);margin:0;line-height:1.65}
 .btn-outline-dark{display:inline-block;padding:15px 24px;border:1px solid var(--dark);color:var(--dark);background:transparent;text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;border-radius:2px;white-space:nowrap;transition:background .2s ease,color .2s ease,transform .2s ease}
 .btn-outline-dark:hover{background:var(--dark);color:var(--cream);transform:translateY(-2px)}
-@media(max-width:780px){.briefs-grid{grid-template-columns:1fr}.pitch-edit-card{flex-direction:column;align-items:flex-start;padding:26px 22px}.btn-outline-dark{width:100%;text-align:center}}
+.pathway-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;text-align:left}
+.pathway-card{background:#fff;border:1px solid var(--pink-border);border-radius:3px;padding:26px 22px}
+.pathway-card h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;line-height:1.2;color:var(--dark);margin:8px 0 10px;font-weight:600}
+.pathway-card p{font-size:14px;margin:0;color:var(--warm-grey)}
+.milestone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;text-align:left}
+.milestone-card{background:rgba(245,239,227,0.04);border:1px solid rgba(139,94,60,0.18);padding:18px 18px 16px}
+.milestone-card strong{display:block;color:var(--cream);font-size:15px;margin-bottom:6px;font-weight:500}
+.milestone-card span{display:block;color:rgba(245,239,227,0.62);font-size:13px;line-height:1.55}
+@media(max-width:780px){.briefs-grid,.pathway-grid,.milestone-grid{grid-template-columns:1fr}.pitch-edit-card{flex-direction:column;align-items:flex-start;padding:26px 22px}.btn-outline-dark{width:100%;text-align:center}}
 </style></head>
 <body>
 <div class="bar">Dubai Social Media Blueprint · January 2027 Intake Now Open</div>
 <!-- 1. HERO -->
 <section class="hero">
 <span class="eyebrow">UGC + SMM TRAINING | JANUARY 2027 INTAKE</span>
-<h1>What if social media could give you <em>more freedom over your future?</em></h1>
-<p class="sub">Learn UGC and Social Media Management, develop skills brands and businesses pay for, and discover how to turn them into services of your own. Whether you want to explore a side income alongside your job or build something bigger over time, the Blueprint shows you the skills, the client-finding process and how to put it into practice. <strong style="color:#F5EFE3;font-weight:500;">No previous clients or huge following needed to start learning.</strong></p>
+<h1>Build paid UGC and SMM income, <em>with a clear plan and real support.</em></h1>
+<p class="sub">If you have spent months watching free TikToks, sending pitches that get ignored, or sitting in a 9-to-5 with no clear order of steps, The Dubai Social Media Blueprint is the complete supported system for the January 2027 intake. You get the commercial skills, a private 1-hour kickoff, weekly live coaching and The Dubai Brand Briefs Board. <strong style="color:#F5EFE3;font-weight:500;">No previous clients or huge following needed to start learning.</strong></p>
 <div class="hero-cta">
 <a class="btn-primary" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('hero');">Join the Dubai Social Media Blueprint</a>
 <span class="btn-note" style="color:#E9D5B9;opacity:1;">Includes 1-hour private kickoff session + The Dubai Brand Briefs Board</span>
-<span class="btn-note">January 2027 supported intake now open</span>
+<span class="btn-note" style="color:#E9D5B9;opacity:1;">January 2027 supported intake now open</span>
 <a href="#brand-briefs-board" style="color:#E9D5B9;font-size:12px;text-decoration:underline;text-underline-offset:4px;">See what is inside The Dubai Brand Briefs Board</a>
 </div>
 <div class="scroll-hint"><span>↓</span></div>
-</section><section style="background:var(--dark);padding:80px 24px;">
-<div class="container" style="text-align:center;">
+</section>
+<!-- 2. PROBLEM -->
+<section class="pain-section" style="background:var(--white);padding:76px 24px;">
+<div class="container"><span class="label reveal">The real bottleneck</span>
+<h2 class="reveal">You can see the opportunity. <em>The hard part is knowing what to do next.</em></h2>
+<p class="reveal" style="color:var(--dark);font-size:16px;margin-top:18px;">Maybe you are starting from scratch alongside a full-time job. Maybe you already create content, but you cannot turn that skill into consistent paid work. Either way, another folder of saved videos will not give you a commercial plan.</p>
+<div class="problem-grid reveal">
+<div>“I keep watching free content, but I still do not know the order of steps.”</div>
+<div>“I send pitches and hear nothing back, so I start to doubt my work.”</div>
+<div>“I do not know where brands and businesses with real budgets actually are.”</div>
+<div>“I freeze on pricing, usage rights, or what to say when someone finally replies.”</div>
+</div>
+<p class="reveal" style="color:var(--dark);font-size:16px;margin-top:22px;"><strong>We remove every excuse and bottleneck that keeps creators stuck.</strong> You get a clear route, honest feedback on your actual portfolio and pitches, and weekly paid briefs so you are never staring at a blank screen wondering who to pitch.</p>
+</div></section>
+<!-- 3. PATHWAYS -->
+<section style="background:var(--cream);padding:76px 24px;">
+<div class="container-wide" style="text-align:center;">
+<span class="label reveal">Choose your lane</span>
+<h2 class="reveal">See yourself in the work <em>before you enrol.</em></h2>
+<p class="reveal" style="max-width:680px;margin:18px auto 0;">The Blueprint maps three practical routes. You do not have to pick perfectly on day one. Your private 1-hour kickoff with Jess is where we map the route that fits your time, skills and goals.</p>
+<div class="pathway-grid reveal">
+<article class="pathway-card">
+<span class="pack-kicker">Route 1</span>
+<h3>Paid UGC brand deals</h3>
+<p>For quicker commercial wins: create short-form content brands can use, build a clean portfolio, and pitch paid UGC work without needing a large personal following.</p>
+</article>
+<article class="pathway-card">
+<span class="pack-kicker">Route 2</span>
+<h3>Social Media Management retainers</h3>
+<p>For steadier monthly income: learn to plan, create and manage social media for businesses, then package that work as a professional monthly service.</p>
+</article>
+<article class="pathway-card">
+<span class="pack-kicker">Route 3</span>
+<h3>Combine both</h3>
+<p>Many women want both lanes over time. We map UGC and SMM together in your private 1-hour kickoff session with Jess, so you start with one clear focus rather than trying to do everything at once.</p>
+</article>
+</div>
+</div>
+</section>
+<!-- 4. PROOF, MOVED UP -->
+<section style="background:var(--dark);padding:80px 24px;">
+<div class="container-wide" style="text-align:center;">
 <span class="label reveal" style="color:var(--pink-light);">Real outcomes</span>
-<h2 class="reveal" style="color:var(--cream);">Real women. <em style="color:var(--pink-light);font-style:italic;">Real steps towards paid work.</em></h2>
-<p class="reveal" style="color:rgba(245,239,227,0.45);max-width:480px;margin:0 auto 40px;">These are genuine student milestones, not promised outcomes. Everyone starts in a different place and results vary.</p>
+<h2 class="reveal" style="color:var(--cream);">Real women. <em style="color:var(--pink-light);font-style:italic;">Real commercial milestones.</em></h2>
+<p class="reveal" style="color:rgba(245,239,227,0.7);max-width:640px;margin:0 auto 28px;">These are genuine student outcomes, not promised results. Everyone starts in a different place, and progress depends on skill, time, consistency and market demand.</p>
 <div class="numbers-grid reveal">
 <div class="number-block" style="background:rgba(245,239,227,0.04);border:1px solid rgba(139,94,60,0.18);padding:16px;">
 <img alt="Student, first client signed" src="img16.jpeg" style="width:100%;border-radius:8px;object-fit:cover;display:block;margin-bottom:10px;"/>
@@ -924,46 +972,37 @@ function trackBlueprintCheckout(locationName) {
 <span class="number-lbl" style="color:rgba(245,239,227,0.4);">Client signed just 10 days into the course</span>
 </div>
 </div>
+<div class="milestone-grid reveal">
+<div class="milestone-card"><strong>First paid UGC brand deal</strong><span>From zero experience to a first paid UGC collaboration after building sample work and a clean portfolio.</span></div>
+<div class="milestone-card"><strong>5 positive brand replies</strong><span>Straight after overhauling email outreach from generic messages to specific, commercial pitches.</span></div>
+<div class="milestone-card"><strong>AED 3,500 signed brand package</strong><span>A structured commercial package, agreed and backed by a signed contract rather than a vague one-off.</span></div>
+<div class="milestone-card"><strong>AED 17,000 in October</strong><span>One student combined paid UGC work with Social Media Management retainers in a single month.</span></div>
+<div class="milestone-card"><strong>AED 11,000 a month while employed</strong><span>A recurring client roster built alongside a full-time role, before any leap away from employment.</span></div>
+<div class="milestone-card"><strong>Client signed 10 days in</strong><span>A paying client signed in the first 10 days of the course after acting on the outreach process.</span></div>
+</div>
+<p class="reveal" style="color:rgba(245,239,227,0.55);font-size:12px;margin:22px auto 0;max-width:680px;">Results vary significantly and depend on your skills, time, consistency and market demand. These are real individual student milestones, not guaranteed outcomes or promises of earnings.</p>
 </div>
 </section>
-<!-- 2. PROOF -->
-<section style="background:var(--dark);padding:80px 24px;">
-<div class="container" style="text-align:center;">
-<span class="label reveal" style="color:var(--pink-light);">From learning to offering a service</span>
-<h2 class="reveal" style="color:var(--cream);">The goal? <em>Skills you can turn into paid opportunities.</em></h2>
-<p class="reveal" style="color:rgba(245,239,227,0.75);max-width:650px;margin:0 auto 40px;">Learn how to create content and deliver social media services businesses need. Build sample work, create an offer, understand what to charge, and learn how to pitch to potential clients and brands. The aim is to give you a real route to explore earning through UGC or SMM, not just another certificate.</p>
-<div class="numbers-grid reveal">
-<div class="number-block"><span class="number-val">01</span><span class="number-lbl">Learn valuable UGC &amp; SMM skills</span></div>
-<div class="number-block"><span class="number-val">02</span><span class="number-lbl">Build proof of your work and a clear service</span></div>
-<div class="number-block"><span class="number-val">03</span><span class="number-lbl">Learn to find opportunities with coaching and feedback</span></div>
+<!-- 5. WHO IT IS FOR -->
+<section class="for-who" style="padding:76px 24px;">
+<div class="container-wide">
+<span class="label reveal">Is this for you?</span>
+<h2 class="reveal">A clear filter, <em>so you know before you join.</em></h2>
+<div class="who-grid reveal">
+<div class="who-card"><span class="icon">✦</span><h3>This is built for you if</h3><p>You live in Dubai, the UAE, the UK, or work remotely, and you want a flexible income route in SMM, UGC, or both. You may be starting from zero, working full-time, or already creating content without a consistent way to get paid.</p></div>
+<div class="who-card"><span class="icon">✦</span><h3>You want support, not just videos</h3><p>You want a private starting session, weekly coaching, and direct feedback on your portfolio, pitches and pricing, plus real briefs to practise on while you learn.</p></div>
+<div class="who-card"><span class="icon">✦</span><h3>This is not for you if</h3><p>You want overnight money, a guaranteed job, or a passive shortcut with no pitching and no sample work. It is also not for you if you only want gifted products, or you are unwilling to take commercial feedback and put it into practice.</p></div>
 </div>
 </div>
 </section>
-<!-- 2B. WHO THIS IS FOR -->
-<!-- 3. MIRROR THEIR CURRENT PROBLEM -->
-<section class="pain-section" style="background:var(--white);padding:76px 24px;">
-<div class="container"><span class="label reveal">Sound familiar?</span>
-<h2 class="reveal">The opportunity is exciting. <em>Getting started can feel like the hardest part.</em></h2>
-<p class="reveal" style="color:var(--dark);font-size:16px;margin-top:18px;">Perhaps the idea is a side hustle alongside work. Perhaps it's eventually having a business of your own. Or maybe you're already creating content and want to offer your skills professionally. The difficult part is often knowing which steps to take, what to offer and how to keep going.</p>
-<div class="problem-grid reveal">
-<div>“How do I build a portfolio when nobody has hired me yet?”</div>
-<div>“How do I know whether my work is actually ready to show a brand?”</div>
-<div>“Where do I actually find brands or businesses willing to pay?”</div>
-<div>“How do I know what to charge, or what to say when someone replies?”</div>
-</div>
-<p class="reveal" style="color:var(--dark);font-size:16px;margin-top:22px;"><strong>You don't need everything figured out on day one.</strong> You need a practical route, honest feedback and a chance to turn your interest into meaningful action. That's what the Blueprint is designed to support.</p>
-</div></section>
-<!-- 4. THE TRANSFORMATION -->
-<!-- 4B. DIFFERENTIATION -->
-<!-- 5. RAWAAN CASE STUDY -->
 <!-- 6. MEET JESS -->
 <section class="story">
 <div class="container">
 <span class="label reveal">Meet Jess</span>
-<h2 class="reveal">I went from teaching full-time <em>to running my own marketing businesses.</em></h2>
+<h2 class="reveal">I built this while teaching full-time <em>in Dubai.</em></h2>
 <div class="divider reveal"></div>
-<p class="reveal">I started learning and delivering social media marketing while working full-time as a teacher in Dubai. I built client work around my job, grew my business and eventually left teaching to run it full-time. Having more control over my time and the work I took on changed what was possible for me.</p>
-<p class="reveal">Today I run marketing businesses and create paid content for brands. The Blueprint teaches the practical skills and commercial steps I use, so you can explore your own path, with guidance when you need it. Your results will depend on your skills, work and circumstances.</p>
+<p class="reveal">I am Jess Hillier, a British marketing strategist and content creator based in Dubai, with more than 9 years of marketing experience across the UK and the UAE. When I started building my own social media business, I did not have a ready-made client list or a huge personal following. I was teaching full-time.</p>
+<p class="reveal">I learnt how to deliver marketing that local businesses actually valued, refined how I pitched and priced, and grew the work alongside teaching before going full-time. Today I run Plump Marketing and create paid content for brands. The Blueprint is the commercial training, direct feedback and live opportunity support I wish had existed when I was starting from zero. Your results will depend on your skills, work and circumstances.</p>
 </div>
 <div class="container-wide">
 <div class="reveal" style="max-width:640px;margin:40px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
@@ -976,34 +1015,78 @@ function trackBlueprintCheckout(locationName) {
 </div>
 </div>
 </section>
-<!-- 7. THE BLUEPRINT SYSTEM -->
+<!-- 7. CURRICULUM -->
 <section class="curriculum" id="inside" style="padding:80px 24px;">
 <div class="container" style="text-align:center;max-width:740px;"><span class="label reveal">ONE PROGRAMME · PRACTICAL TRAINING + PERSONAL MENTORSHIP</span>
 <h2 class="reveal">Everything you actually <em>get inside the Blueprint</em></h2>
-<p class="reveal" style="margin:18px auto 0;max-width:650px;">This is where a new interest becomes a real plan: learn the creative and strategic skills, build work that shows your value, define what you could offer a business and learn how to approach opportunities professionally. Then get feedback as you put it into practice.</p>
+<p class="reveal" style="margin:18px auto 0;max-width:650px;">This is where interest becomes a working plan: learn the creative and strategic skills, build work that shows your value, define a clear offer, and learn how to approach opportunities professionally. Then get feedback as you put it into practice.</p>
 </div>
 <div class="container-wide blueprint-pack reveal">
 <div class="pack-columns">
-<article class="pack-panel"><span class="pack-kicker">01 · CORE TRAINING</span><h3>Social Media Management 💻</h3>
-<p>Learn to do the job well, then learn to find clients who will pay you to do it.</p>
+<article class="pack-panel"><span class="pack-kicker">01 · CORE TRAINING</span><h3>Social Media Management</h3>
+<p>Learn to do the job well, then learn how to find businesses that will pay you to do it.</p>
 <ul><li>Social media strategy, content planning, Reels and platform skills</li><li>How to create content that serves business goals and measure results</li><li>How to choose your niche, create services and price monthly packages</li><li>How to build a professional portfolio even with zero clients</li><li>How to find prospects, pitch, follow up and handle enquiries</li><li>Proposals, contracts, onboarding and managing client work</li></ul></article>
-<article class="pack-panel"><span class="pack-kicker">02 · CORE TRAINING</span><h3>UGC &amp; Content Creation 🎥</h3>
+<article class="pack-panel"><span class="pack-kicker">02 · CORE TRAINING</span><h3>UGC and Content Creation</h3>
 <p>Learn to make content brands can actually use, then build opportunities to get paid for it.</p>
-<ul><li>Filming, editing, attention-grabbing hooks and storytelling</li><li>UGC styles, briefs and content for social channels and ads</li><li>How to create spec videos and a portfolio without brand experience</li><li>Where to find paid brand gigs, direct brand decision-makers, and UAE creator platforms</li><li>Brand pitch emails, DMs, follow-ups and reaching the right contacts</li><li>Packages, rates, usage rights and repeat collaborations</li></ul></article>
+<ul><li>Filming, editing, attention-grabbing hooks and storytelling</li><li>UGC styles, briefs and content for social channels and ads</li><li>How to create spec videos and a portfolio without brand experience</li><li>Where to find paid brand work and the right decision-makers</li><li>Brand pitch emails, DMs, follow-ups and reaching the right contacts</li><li>Packages, rates, usage rights and repeat collaborations</li></ul></article>
 </div>
-<div class="pack-wide"><span class="pack-kicker">03 · EXPAND YOUR OPTIONS</span><h3>Explore additional marketing pathways ✨</h3><p>Beyond SMM and UGC, learn about seven other routes: <strong>brand deals, affiliate marketing, Amazon Storefront, coaching, digital products, ads management and freelance influencer marketing.</strong> You'll learn how these models work and where they may fit your experience and goals. Some require an audience, eligibility or additional expertise.</p></div>
-<div class="pack-wide pack-support"><span class="pack-kicker">04 · THE PART THAT MAKES IT DIFFERENT</span><h3>You get real guidance from me, not just videos. 💕</h3>
-<div class="support-grid"><div><strong>Weekly live coaching</strong><span>Ask questions, work through problems and learn with the group.</span></div><div><strong>1-hour private starting session</strong><span>Plan your first steps with Jess. Already included in every Blueprint enrolment.</span></div><div><strong>Feedback while you implement</strong><span>Bring your pitches, questions and work for review rather than guessing alone.</span></div><div><strong>Community &amp; accountability</strong><span>Learn alongside other women and keep making progress.</span></div></div>
-</div>
-<div class="pack-wide pack-resources"><span class="pack-kicker">05 · DONE-FOR-YOU RESOURCES</span><h3>Templates, tools &amp; lifetime course access</h3>
-<div class="resource-grid"><span>✓ Portfolio checklists</span><span>✓ Outreach scripts &amp; follow-ups</span><span>✓ UGC pitching templates</span><span>✓ Pricing frameworks</span><span>✓ Proposals &amp; contracts</span><span>✓ Client onboarding documents</span><span>✓ Content planners &amp; strategy templates</span><span>✓ UGC pricing &amp; usage guide</span></div>
+<div class="pack-wide"><span class="pack-kicker">03 · EXPAND YOUR OPTIONS</span><h3>Explore additional marketing pathways</h3><p>Beyond SMM and UGC, learn about seven other routes: <strong>brand deals, affiliate marketing, Amazon Storefront, coaching, digital products, ads management and freelance influencer marketing.</strong> You will learn how these models work and where they may fit your experience and goals. Some require an audience, eligibility or additional expertise.</p></div>
+<div class="pack-wide pack-resources"><span class="pack-kicker">04 · DONE-FOR-YOU RESOURCES</span><h3>Templates, contracts and lifetime course access</h3>
+<div class="resource-grid"><span>✓ Portfolio checklists</span><span>✓ Outreach scripts and follow-ups</span><span>✓ UGC pitching templates</span><span>✓ Pricing frameworks</span><span>✓ Proposals and contracts</span><span>✓ Client onboarding documents</span><span>✓ Content planners and strategy templates</span><span>✓ UGC pricing and usage guide</span></div>
 <p style="font-size:12px;margin:18px 0 0;">Lifetime access applies to the core course materials. Live mentorship, direct support and community access are provided under the programme's current support terms.</p>
 </div>
-<div class="pack-action"><p><strong>No experience? That's fine.</strong> Already working in SMM or UGC? You'll have practical support with the parts you're struggling with.</p><a class="btn-primary" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('curriculum');">Join the Blueprint</a><span>January 2027 supported intake now open</span></div>
+<div class="pack-action"><p><strong>No experience? That is fine.</strong> Already working in SMM or UGC? You will have practical support with the parts you are struggling with.</p><a class="btn-primary" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('curriculum');">Join the Blueprint</a><span>January 2027 supported intake now open</span></div>
 </div></section>
-<!-- UGC INCOME ROUTE -->
-<!-- 8. HOW IT WORKS -->
-<!-- 9. MORE PROOF -->
+<!-- 8. SUPPORT STACK -->
+<section style="background:var(--dark);padding:84px 24px;">
+<div class="container-wide">
+<span class="label reveal" style="color:var(--pink-light);">The support stack</span>
+<h2 class="reveal" style="color:var(--cream);">Why you are never left <em style="color:var(--pink-light);font-style:italic;">to figure this out alone.</em></h2>
+<p class="reveal" style="color:rgba(245,239,227,0.75);max-width:700px;margin:18px 0 0;">The Blueprint is not a login and a library of videos. You get a private starting session, weekly live coaching, direct feedback on the work you are actually sending, ready-to-use templates and contracts, community accountability, and The Dubai Brand Briefs Board.</p>
+<div class="support-grid reveal" style="margin-top:28px;">
+<div><strong>Private 1-hour 1-to-1 starting session</strong><span>Before you get lost in modules, we map your background, weekly availability, niche and first 30-day focus so you start with clarity.</span></div>
+<div><strong>Weekly live coaching calls</strong><span>Bring live questions, pitch replies, pricing dilemmas and client conversations, and leave with clear next steps.</span></div>
+<div><strong>Direct feedback on your real work</strong><span>Submit your portfolio, spec Reels, pitch emails and rate cards for practical review before you hit send.</span></div>
+<div><strong>Templates and contracts</strong><span>Use outreach scripts, follow-up frameworks, proposals, contracts, onboarding documents and pricing guides instead of starting from a blank page.</span></div>
+<div><strong>Private community accountability</strong><span>Learn alongside other women building SMM and UGC work in Dubai, the UK and beyond.</span></div>
+<div><strong>The Dubai Brand Briefs Board</strong><span>Weekly vetted UAE and UK paid opportunities, curated by Jess, so you have real briefs to pitch alongside your own outreach.</span></div>
+</div>
+<p class="reveal" style="color:rgba(245,239,227,0.55);font-size:12px;margin:22px 0 0;">Lifetime access applies to the core course materials and templates. Live coaching, The Dubai Brand Briefs Board, direct feedback and community access are included for your active supported programme period under our published support terms.</p>
+</div>
+</section>
+<!-- 9. BRAND BRIEFS BOARD -->
+<section class="briefs-spotlight" id="brand-briefs-board">
+<div class="container" style="text-align:center;">
+<span class="label" style="font-weight:700;letter-spacing:.16em;">INCLUDED FLAGSHIP PILLAR · THE DUBAI BRAND BRIEFS BOARD</span>
+<h2>Never finish a course wondering where to find real leads. <em>We bring vetted briefs to you.</em></h2>
+<p style="color:var(--dark);max-width:690px;margin:20px auto 0;font-size:16px;">Included inside every Blueprint enrolment, <strong>The Dubai Brand Briefs Board</strong> gives you weekly vetted UAE and UK UGC and SMM brand briefs, creator callouts and paid opportunities. You get real paid briefs dropped weekly so you are never staring at a blank screen wondering who to pitch. Shared inside the private Blueprint community so you can pitch real decision-makers as you build.</p>
+<div class="briefs-grid">
+<article class="brief-card">
+<div>
+<span class="brief-tag">UGC · Paid Brief</span>
+<h3>Dubai Skincare Brand · 3x Short-Form UGC Reels · Paid Brief (UAE Creator)</h3>
+</div>
+<p class="brief-meta">Product-led skincare hooks and tutorial Reels for organic social and paid ad testing.</p>
+</article>
+<article class="brief-card">
+<div>
+<span class="brief-tag">SMM · Monthly Retainer</span>
+<h3>DIFC Hospitality and Cafe Concept · Monthly Social Content Retainer · Dubai-Based</h3>
+</div>
+<p class="brief-meta">Ongoing content planning, on-site shoot days, and Instagram management for a Dubai venue.</p>
+</article>
+<article class="brief-card">
+<div>
+<span class="brief-tag">UGC · Launch Campaign</span>
+<h3>Modest Fashion and Lifestyle Label · Launch Campaign UGC Package · Creation-Only + Optional Ad Usage</h3>
+</div>
+<p class="brief-meta">Capsule launch styling videos with clean creation-only licensing and optional paid usage rights.</p>
+</article>
+</div>
+<p class="brief-caption">Example anonymised briefs shared inside the community. Live opportunities vary each week and are not guaranteed placements or earnings.</p>
+<a class="btn-primary" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('brand_briefs_board');">Join the January 2027 Intake</a>
+</div></section>
+<!-- 10. MORE PROOF -->
 <section class="testimonials">
 <div class="container">
 <span class="label reveal">STUDENT WINS</span>
@@ -1041,47 +1124,16 @@ function trackBlueprintCheckout(locationName) {
 <button aria-label="Next" class="testi-arrow" id="testi-next" type="button">›</button>
 </div>
 </div>
-<p style="font-size:12px;color:var(--warm-grey);margin-top:16px;font-style:italic;text-align:center;">* Results vary and reflect real client experiences from 1:1 coaching with Jess.</p>
+<p style="font-size:12px;color:var(--warm-grey);margin-top:16px;font-style:italic;text-align:center;">Results vary and reflect real client experiences from 1:1 coaching with Jess. These examples are not guarantees of future earnings.</p>
 </div>
 </section>
-<section class="briefs-spotlight" id="brand-briefs-board">
-<div class="container" style="text-align:center;">
-<span class="label" style="font-weight:700;letter-spacing:.16em;">INCLUDED FLAGSHIP PILLAR · THE DUBAI BRAND BRIEFS BOARD</span>
-<h2>Never finish a course wondering where to find real leads. <em>We bring vetted briefs to you.</em></h2>
-<p style="color:var(--dark);max-width:690px;margin:20px auto 0;font-size:16px;">Included inside every Blueprint enrolment, <strong>The Dubai Brand Briefs Board</strong> gives you weekly vetted UAE and UK UGC and SMM brand briefs, creator callouts, and paid opportunities curated directly from my own Dubai network and outreach research. Shared inside the private Blueprint community so you can pitch real decision-makers as you build.</p>
-<div class="briefs-grid">
-<article class="brief-card">
-<div>
-<span class="brief-tag">UGC · Paid Brief</span>
-<h3>Dubai Skincare Brand · 3x Short-Form UGC Reels · Paid Brief (UAE Creator)</h3>
-</div>
-<p class="brief-meta">Product-led skincare hooks and tutorial Reels for organic social and paid ad testing.</p>
-</article>
-<article class="brief-card">
-<div>
-<span class="brief-tag">SMM · Monthly Retainer</span>
-<h3>DIFC Hospitality &amp; Cafe Concept · Monthly Social Content Retainer · Dubai-Based</h3>
-</div>
-<p class="brief-meta">Ongoing content planning, on-site shoot days, and Instagram management for a Dubai venue.</p>
-</article>
-<article class="brief-card">
-<div>
-<span class="brief-tag">UGC · Launch Campaign</span>
-<h3>Modest Fashion &amp; Lifestyle Label · Launch Campaign UGC Package · Creation-Only + Optional Ad Usage</h3>
-</div>
-<p class="brief-meta">Capsule launch styling videos with clean creation-only licensing and optional paid usage rights.</p>
-</article>
-</div>
-<p class="brief-caption">Example anonymised briefs shared inside the community. Live opportunities vary each week and are not guaranteed placements or earnings.</p>
-<a class="btn-primary" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('brand_briefs_board');">Join the January 2027 Intake</a>
-</div></section>
-<!-- 10. INVESTMENT -->
+<!-- 11. INVESTMENT -->
 <section class="investment" id="investment">
 <div class="container">
 <span class="label reveal">Investment</span>
-<h2 class="reveal">Choose how to invest in <em>your next step.</em></h2>
+<h2 class="reveal">Choose the payment plan <em>that fits you best.</em></h2>
 <div class="divider reveal" style="margin:28px auto;"></div>
-<p class="reveal" style="max-width:610px;margin:0 auto;color:var(--warm-grey);">A complete practical UGC &amp; SMM programme with coaching, support and the tools to explore building paid services. Every payment option includes the same programme; choose the schedule that works for your circumstances.</p>
+<p class="reveal" style="max-width:610px;margin:0 auto;color:var(--warm-grey);">Every option unlocks the same Blueprint curriculum, private 1-hour kickoff, weekly live coaching, community, templates and The Dubai Brand Briefs Board. Pay in full, split the cost, or use Tamara at checkout where eligible.</p>
 <div class="price-box reveal">
 <div class="payment-options">
 <a class="payment-option featured" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('investment_full');">
@@ -1089,7 +1141,7 @@ function trackBlueprintCheckout(locationName) {
 <span class="payment-option-name">Pay in full</span>
 <span class="payment-option-price">AED 5,499</span>
 </div>
-<div class="payment-option-detail">Lowest total price.</div>
+<div class="payment-option-detail">Lowest total price. Card, Apple Pay, or Tamara at checkout.</div>
 <span class="payment-option-badge">Lowest overall price</span>
 </a>
 <a class="payment-option" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('investment_3pay');">
@@ -1097,23 +1149,24 @@ function trackBlueprintCheckout(locationName) {
 <span class="payment-option-name">3 monthly payments</span>
 <span class="payment-option-price">AED 2,000/month</span>
 </div>
-<div class="payment-option-detail">AED 6,000 total.</div>
+<div class="payment-option-detail">AED 6,000 total. First payment today, then the same date each month.</div>
 </a>
 <a class="payment-option" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('investment_6pay');">
 <div class="payment-option-top">
 <span class="payment-option-name">6 monthly payments</span>
 <span class="payment-option-price">AED 1,000/month</span>
 </div>
-<div class="payment-option-detail">AED 6,000 total.</div>
+<div class="payment-option-detail">AED 6,000 total. First payment today, then the same date each month.</div>
 </a>
 </div>
 <div class="price-split" style="text-align:left;">
 <p style="margin:0;"><span style="color:var(--cta);">✔</span> Lifetime programme access</p>
+<p style="margin:0;"><span style="color:var(--cta);">✔</span> Private 1-hour kickoff with Jess</p>
 <p style="margin:0;"><span style="color:var(--cta);">✔</span> Weekly live coaching</p>
+<p style="margin:0;"><span style="color:var(--cta);">✔</span> Direct feedback on portfolios, pitches and pricing</p>
 <p style="margin:0;"><span style="color:var(--cta);">✔</span> Private Blueprint community</p>
 <p style="margin:0;"><span style="color:var(--cta);">✔</span> SMM + UGC training</p>
-<p style="margin:0;"><span style="color:var(--cta);">✔</span> Templates, scripts + resources</p>
-<p style="margin:0;"><span style="color:var(--cta);">✔</span> Direct support + future updates</p>
+<p style="margin:0;"><span style="color:var(--cta);">✔</span> Templates, scripts, contracts and resources</p>
 <p style="margin:0;"><span style="color:var(--cta);">✔</span> The Dubai Brand Briefs Board (weekly vetted UAE/UK opportunities)</p>
 </div>
 <a class="btn-primary" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('investment_main');" style="width:100%;text-align:center;display:block;">View payment options</a>
@@ -1122,7 +1175,7 @@ function trackBlueprintCheckout(locationName) {
 </div>
 </div>
 </section>
-<!-- 11. FAQ -->
+<!-- 12. PURCHASE DETAILS -->
 <section style="background:#fff;padding:72px 24px;border-top:1px solid rgba(139,94,60,.16);border-bottom:1px solid rgba(139,94,60,.16);">
 <div class="container">
 <span class="label">Purchase information</span>
@@ -1130,7 +1183,7 @@ function trackBlueprintCheckout(locationName) {
 <div class="divider"></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px;">
 <div style="padding:20px;background:#F5EFE3;"><strong>Product</strong><p style="margin:5px 0 0;">The Dubai Social Media Blueprint</p></div>
-<div style="padding:20px;background:#F5EFE3;"><strong>Delivery</strong><p style="margin:5px 0 0;">Online SMM and UGC education, practical resources and weekly live coaching</p></div>
+<div style="padding:20px;background:#F5EFE3;"><strong>Delivery</strong><p style="margin:5px 0 0;">Online SMM and UGC education, practical resources, a private kickoff and weekly live coaching</p></div>
 <div style="padding:20px;background:#F5EFE3;"><strong>Access</strong><p style="margin:5px 0 0;">Immediate digital access after enrolment, with lifetime access to the core course materials</p></div>
 <div style="padding:20px;background:#F5EFE3;"><strong>Purchase type</strong><p style="margin:5px 0 0;">One Blueprint programme with the choice to pay in full or spread the cost across instalments.</p></div>
 <div style="padding:20px;background:#F5EFE3;"><strong>Current price</strong><p style="margin:5px 0 0;">AED 5,499 pay in full, 3 × AED 2,000, or 6 × AED 1,000</p></div>
@@ -1139,14 +1192,27 @@ function trackBlueprintCheckout(locationName) {
 <p style="margin-top:22px;font-size:13px;">Please review our <a href="/terms" style="color:var(--pink);">Terms &amp; Conditions</a>, <a href="/refund-policy" style="color:var(--pink);">Refund &amp; Cancellation Policy</a> and <a href="/privacy-policy" style="color:var(--pink);">Privacy Policy</a> before purchasing. Questions? <a href="/contact" style="color:var(--pink);">Contact us</a>.</p>
 </div>
 </section>
+<!-- 13. FAQ -->
 <section class="faq">
 <div class="container">
 <span class="label reveal">Questions</span>
-<h2 class="reveal">Questions you might be asking</h2>
+<h2 class="reveal">The hesitations that usually come up</h2>
 <div class="divider reveal"></div>
-<div class="faq-list reveal"><div class="faq-item"><div class="faq-q">I am starting from zero. Can I really do this? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. You can begin with the foundations of SMM and UGC, build example work without clients, then practise portfolios, pricing and outreach. You do need time to practise and follow through.</div></div></div><div class="faq-item"><div class="faq-q">I already do SMM or UGC. Is it still relevant? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. You can focus on strengthening your skills, improving your portfolio, refining prices, finding new clients or brands and getting feedback on the parts where you are stuck.</div></div></div><div class="faq-item"><div class="faq-q">I work full-time. How can I fit it in? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">The course materials are self-paced, with weekly live coaching and practical assignments. You can study around other commitments; building paid work still takes time and consistent effort.</div></div></div><div class="faq-item"><div class="faq-q">What if I have no portfolio or experience? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">You will learn how to create appropriate sample work and present your skills professionally before you have a paying client or brand deal.</div></div></div><div class="faq-item"><div class="faq-q">Do I need to show my face or have lots of followers? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">A large personal following is not required for SMM services or many forms of UGC. Some content formats need on-camera work, and audience-based brand deals or affiliate programmes can have different eligibility requirements.</div></div></div><div class="faq-item"><div class="faq-q">Can I learn how to make better UGC videos? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">The UGC pathway covers content concepts, hooks, storytelling, filming, editing and putting together creative work suitable for brands, alongside the commercial side of pitching and pricing.</div></div></div><div class="faq-item"><div class="faq-q">Will you help me find brands and clients? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">You will learn where to research opportunities, how to approach decision-makers and how to follow up. You can bring actual messages, offers and questions to coaching. We do not guarantee clients or jobs.</div></div></div><div class="faq-item"><div class="faq-q">Does the programme cover other ways to earn? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. Alongside the core SMM and UGC training, we introduce brand deals, affiliate marketing, Amazon Storefront, coaching, digital products, paid ads management and freelance influencer marketing. These additional topics vary in depth and suitability.</div></div></div><div class="faq-item"><div class="faq-q">Can I ask Jess for feedback on my own work? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. Practical feedback and coaching are central to the Blueprint. Bring your portfolio, offers, pitches and questions to the supported coaching channels and weekly sessions, within the programme’s published support terms.</div></div></div><div class="faq-item"><div class="faq-q">What if I do not want to pay in full? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">You can choose three monthly payments of AED 2,000 or six monthly payments of AED 1,000. Both instalment plans total AED 6,000. Paying in full is AED 5,499.</div></div></div><div class="faq-item"><div class="faq-q">Is this a job opportunity or guaranteed income? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">No. The Blueprint is a paid training and coaching programme, not employment or a promise of paid clients or earnings. Results depend on your skills, time, effort and circumstances.</div></div></div></div>
+<div class="faq-list reveal">
+<div class="faq-item"><div class="faq-q">I am starting from zero. Can I really do this? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. You begin with the commercial foundations of SMM and UGC, create sample work before you have a client, and map your first steps on your private 1-hour kickoff with me. You do need time to practise, pitch and follow through.</div></div></div>
+<div class="faq-item"><div class="faq-q">I have no followers. Does that stop me? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">No. Brands hiring for Social Media Management and many UGC briefs care about the quality of the content and the commercial thinking, not your personal follower count. Some briefs ask for on-camera delivery, while faceless product work and SMM management do not.</div></div></div>
+<div class="faq-item"><div class="faq-q">I work full-time. How can I fit it in? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">The core lessons are self-paced, and weekly coaching is there for the questions that come up while you implement. You can study around a job. Building paid work still takes consistent focused hours each week.</div></div></div>
+<div class="faq-item"><div class="faq-q">I do not know where to find clients. <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">You will learn how to research opportunities, approach decision-makers and follow up properly. You also get weekly vetted UAE and UK briefs on The Dubai Brand Briefs Board, so you are not left staring at a blank screen wondering who to pitch. Access to the board is not a guaranteed placement or income.</div></div></div>
+<div class="faq-item"><div class="faq-q">What if I get stuck? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">That is why the support stack exists. Bring your portfolio, pitches, pricing questions and replies to weekly coaching and the supported feedback channels, within the programme's published support terms. You are not expected to guess your way through alone.</div></div></div>
+<div class="faq-item"><div class="faq-q">What is The Dubai Brand Briefs Board, and is it included? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. It is included with Blueprint enrolment. Each week I share vetted UAE and UK UGC briefs, creator callouts and SMM opportunities inside the private community. It is a curated opportunities board, not a job guarantee, and you pitch directly using the frameworks we teach.</div></div></div>
+<div class="faq-item"><div class="faq-q">What happens right after I enrol? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">You receive access to the core Blueprint modules and templates, an invite to the private community and The Dubai Brand Briefs Board, and the next step for booking your private 1-hour kickoff session with me.</div></div></div>
+<div class="faq-item"><div class="faq-q">I already do SMM or UGC. Is it still relevant? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">Yes. You can focus on strengthening your portfolio, tightening pricing and usage rights, overhauling outreach, and using weekly coaching and the Brand Briefs Board to pursue stronger retainers and repeat brand work.</div></div></div>
+<div class="faq-item"><div class="faq-q">What if I do not want to pay in full? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">You can choose three monthly payments of AED 2,000 or six monthly payments of AED 1,000. Both instalment plans total AED 6,000. Paying in full is AED 5,499. Tamara may also be available at checkout where eligible.</div></div></div>
+<div class="faq-item"><div class="faq-q">Is this a job opportunity or guaranteed income? <span class="faq-icon">+</span></div><div class="faq-a"><div class="faq-a-inner">No. The Blueprint is a paid training and coaching programme, not employment or a promise of paid clients or earnings. Results depend on your skills, time, effort and circumstances.</div></div></div>
 </div>
-</section><section class="footer-cta" style="padding:76px 24px;"><h2>Your next chapter doesn’t start with knowing everything. <em>It starts with choosing to begin.</em></h2><p>Learn UGC and SMM, understand how to find paying opportunities, and start 2027 building something of your own with weekly coaching and The Dubai Brand Briefs Board included.</p><a class="btn-primary" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('footer');">Join the Dubai Social Media Blueprint</a><div class="footer-note">January 2027 supported intake now open</div></section>
+</div>
+</section>
+<section class="footer-cta" style="padding:76px 24px;"><h2>You do not need to feel completely ready. <em>You need a commercial plan and the right support.</em></h2><p>Build the skills, put together a portfolio brands can take seriously, pitch real opportunities from The Dubai Brand Briefs Board, and get honest feedback while you do it. The January 2027 intake is now open.</p><a class="btn-primary" href="https://plumpmarketing.co.uk/payment" onclick="trackBlueprintCheckout('footer');">Join the Dubai Social Media Blueprint</a><div class="footer-note" style="color:#E9D5B9;">January 2027 supported intake now open</div></section>
 <section class="pitch-edit-strip" aria-label="The Pitch Edit guide">
 <div class="pitch-edit-card">
 <div class="pitch-edit-copy">
