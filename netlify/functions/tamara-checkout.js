@@ -40,7 +40,10 @@ exports.handler = async (event) => {
 
   const orderReference = `BLUEPRINT-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
   const baseUrl = process.env.SITE_URL || 'https://plumpmarketing.co.uk';
-  const amount = { amount: 5499, currency: 'AED' };
+  const includePitchEdit = body.includePitchEdit === true;
+  const amount = { amount: includePitchEdit ? 5634 : 5499, currency: 'AED' };
+  const blueprintAmount = { amount: 5499, currency: 'AED' };
+  const pitchEditAmount = { amount: 135, currency: 'AED' };
 
   const address = {
     first_name: firstName,
@@ -57,25 +60,39 @@ exports.handler = async (event) => {
     total_amount: amount,
     shipping_amount: { amount: 0, currency: 'AED' },
     tax_amount: { amount: 0, currency: 'AED' },
-    description: 'The Dubai SMM Blueprint online education programme',
+    description: includePitchEdit
+      ? 'The Dubai SMM Blueprint online education programme + The Pitch Edit (AED 135)'
+      : 'The Dubai SMM Blueprint online education programme',
     country_code: 'AE',
     payment_type: 'PAY_BY_INSTALMENTS',
     instalments: 0,
-    items: [{
-      reference_id: 'DUBAI-SMM-BLUEPRINT',
-      type: 'Digital',
-      name: 'The Dubai SMM Blueprint',
-      sku: 'BLUEPRINT-5499-AED',
-      quantity: 1,
-      unit_price: amount,
-      total_amount: amount,
-      tax_amount: { amount: 0, currency: 'AED' },
-    }],
+    items: [
+      {
+        reference_id: 'DUBAI-SMM-BLUEPRINT',
+        type: 'Digital',
+        name: 'The Dubai Social Media Blueprint',
+        sku: 'BLUEPRINT-5499-AED',
+        quantity: 1,
+        unit_price: blueprintAmount,
+        total_amount: blueprintAmount,
+        tax_amount: { amount: 0, currency: 'AED' },
+      },
+      ...(includePitchEdit ? [{
+        reference_id: 'THE-PITCH-EDIT',
+        type: 'Digital',
+        name: 'The Pitch Edit',
+        sku: 'PITCH-EDIT-135-AED',
+        quantity: 1,
+        unit_price: pitchEditAmount,
+        total_amount: pitchEditAmount,
+        tax_amount: { amount: 0, currency: 'AED' },
+      }] : []),
+    ],
     consumer: { email, first_name: firstName, last_name: lastName, phone_number: phone },
     shipping_address: address,
     billing_address: address,
     merchant_url: {
-      success: `${baseUrl}/thankyou?payment=tamara&order=${encodeURIComponent(orderReference)}`,
+      success: `${baseUrl}/thankyou?payment=tamara&order=${encodeURIComponent(orderReference)}${includePitchEdit ? '&pitch_edit=1' : ''}`,
       failure: `${baseUrl}/payment?tamara=failed`,
       cancel: `${baseUrl}/payment?tamara=cancelled`,
     },

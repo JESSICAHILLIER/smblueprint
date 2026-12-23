@@ -29,22 +29,35 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
 
   try {
-    const { name, email } = JSON.parse(event.body || '{}');
+    const { name, email, includePitchEdit } = JSON.parse(event.body || '{}');
     if (!name || !email) return json(400, { error: 'Please enter your name and email address.' });
 
     const existing = await stripe.customers.list({ email, limit: 1 });
     const customer = existing.data[0] || await stripe.customers.create({ name, email });
 
     const price = await getPrice();
+    const addPitchEdit = includePitchEdit === true;
+    const amount = addPitchEdit ? 563400 : 549900; // AED 5,634.00 or AED 5,499.00
+    const description = addPitchEdit
+      ? 'The Dubai SMM Blueprint, pay in full (AED 5,499) + The Pitch Edit (AED 135)'
+      : 'The Dubai SMM Blueprint, pay in full (AED 5,499)';
 
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: 549900, // AED 5,499.00
+      amount,
       currency: 'aed',
       customer: customer.id,
       receipt_email: email,
-      description: 'The Dubai SMM Blueprint, pay in full (AED 5,499)',
+      description,
       automatic_payment_methods: { enabled: true },
-      metadata: { product: 'dubai-smm-blueprint', product_id: price.product, price_id: price.id, plan: 'full', offer: 'oct26-5499', customer_name: name },
+      metadata: {
+        product: 'dubai-smm-blueprint',
+        product_id: price.product,
+        price_id: price.id,
+        plan: 'full',
+        offer: 'oct26-5499',
+        customer_name: name,
+        pitch_edit_addon: addPitchEdit ? 'true' : 'false',
+      },
     });
 
     return json(200, { clientSecret: paymentIntent.client_secret });

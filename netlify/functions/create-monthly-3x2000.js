@@ -23,6 +23,21 @@ async function getPrice() {
   }
 }
 const PAYMENTS = 3;
+const PITCH_EDIT_LOOKUP_KEY = 'pitch-edit-135';
+const PITCH_EDIT_PRICE_SETUP = { currency: 'aed', unit_amount: 13500, product_data: { name: 'The Pitch Edit - UAE UGC Pitch Guide' } };
+
+async function getPitchEditPrice() {
+  const find = async () => (await stripe.prices.list({ lookup_keys: [PITCH_EDIT_LOOKUP_KEY], active: true, limit: 1 })).data[0];
+  const found = await find();
+  if (found) return found;
+  try {
+    return await stripe.prices.create({ ...PITCH_EDIT_PRICE_SETUP, lookup_key: PITCH_EDIT_LOOKUP_KEY });
+  } catch (err) {
+    const retry = await find();
+    if (retry) return retry;
+    throw err;
+  }
+}
 
 const json = (statusCode, body) => ({ statusCode, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
@@ -41,30 +56,64 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
 
   try {
-    const { name, email } = JSON.parse(event.body || '{}');
+    const { name, email, includePitchEdit } = JSON.parse(event.body || '{}');
     if (!name || !email) return json(400, { error: 'Please enter your name and email address.' });
 
     const existing = await stripe.customers.list({ email, limit: 1 });
     const customer = existing.data[0] || await stripe.customers.create({ name, email });
+    const addPitchEdit = includePitchEdit === true;
 
     // End the subscription 1 hour before the next billing date after the last payment,
     // so exactly 3 invoices are ever created.
     const cancelAt = Math.floor(addMonthsClamped(new Date(), PAYMENTS).getTime() / 1000) - 3600;
 
-    const subscription = await stripe.subscriptions.create({
+    const subscriptionParams = {
       customer: customer.id,
       items: [{ price: (await getPrice()).id }],
       payment_behavior: 'default_incomplete',
       payment_settings: { save_default_payment_method: 'on_subscription' },
       cancel_at: cancelAt,
       proration_behavior: 'none',
-      description: 'The Dubai SMM Blueprint, 3 x AED 2,000',
-      metadata: { product: 'dubai-smm-blueprint', plan: 'plan3x', payments: String(PAYMENTS), total_aed: '6000', offer: 'oct26-5499', customer_name: name },
+      description: addPitchEdit
+        ? 'The Dubai SMM Blueprint, 3 x AED 2,000 + The Pitch Edit (AED 135)'
+        : 'The Dubai SMM Blueprint, 3 x AED 2,000',
+      metadata: {
+        product: 'dubai-smm-blueprint',
+        plan: 'plan3x',
+        payments: String(PAYMENTS),
+        total_aed: '6000',
+        offer: 'oct26-5499',
+        customer_name: name,
+        pitch_edit_addon: addPitchEdit ? 'true' : 'false',
+      },
       expand: ['latest_invoice.payment_intent'],
-    });
+    };
+
+    if (addPitchEdit) {
+      subscriptionParams.add_invoice_items = [{ price: (await getPitchEditPrice()).id }];
+    }
+
+    const subscription = await stripe.subscriptions.create(subscriptionParams);
 
     const pi = subscription.latest_invoice && subscription.latest_invoice.payment_intent;
     if (!pi || !pi.client_secret) throw new Error('No payment intent on first invoice');
+
+    if (addPitchEdit) {
+      await stripe.paymentIntents.update(pi.id, {
+        metadata: {
+          product: 'dubai-smm-blueprint',
+          plan: 'plan3x',
+          customer_name: name,
+          pitch_edit_addon: 'true',
+        },
+        description: 'The Dubai SMM Blueprint, first of 3 x AED 2,000 + The Pitch Edit (AED 135)',
+      });
+      if (subscription.latest_invoice && subscription.latest_invoice.id) {
+        await stripe.invoices.update(subscription.latest_invoice.id, {
+          metadata: { pitch_edit_addon: 'true', plan: 'plan3x' },
+        });
+      }
+    }
 
     return json(200, { clientSecret: pi.client_secret, subscriptionId: subscription.id });
   } catch (err) {
