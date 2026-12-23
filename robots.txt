@@ -2,4 +2,35 @@ User-agent: *
 Allow: /
 Disallow: /payment
 Disallow: /pitch-edit-success
+
+User-agent: Googlebot
+Allow: /
+Disallow: /payment
+Disallow: /pitch-edit-success
+
+User-agent: Bingbot
+Allow: /
+Disallow: /payment
+Disallow: /pitch-edit-success
+
+User-agent: GPTBot
+Allow: /
+Disallow: /payment
+Disallow: /pitch-edit-success
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /payment
+Disallow: /pitch-edit-success
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /payment
+Disallow: /pitch-edit-success
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /payment
+Disallow: /pitch-edit-success
+
 Sitemap: https://plumpmarketing.co.uk/sitemap.xml
