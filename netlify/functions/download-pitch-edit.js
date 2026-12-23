@@ -24,16 +24,38 @@ function resolvePdfPath() {
   return candidates.find((candidate) => fs.existsSync(candidate));
 }
 
+function hasPitchEditAccess(metadata) {
+  return Boolean(metadata && (metadata.product === 'the-pitch-edit' || metadata.pitch_edit_addon === 'true'));
+}
+
+async function invoiceOrSubscriptionUnlocks(paymentIntent) {
+  const invoiceRef = paymentIntent.invoice;
+  const invoiceId = typeof invoiceRef === 'string' ? invoiceRef : invoiceRef && invoiceRef.id;
+  if (!invoiceId) return false;
+
+  const invoice = typeof invoiceRef === 'object' && invoiceRef.metadata
+    ? invoiceRef
+    : await stripe.invoices.retrieve(invoiceId, { expand: ['subscription'] });
+
+  if (hasPitchEditAccess(invoice.metadata)) return true;
+
+  const subscriptionRef = invoice.subscription;
+  if (!subscriptionRef) return false;
+  if (typeof subscriptionRef === 'object') return hasPitchEditAccess(subscriptionRef.metadata);
+
+  const subscription = await stripe.subscriptions.retrieve(subscriptionRef);
+  return hasPitchEditAccess(subscription.metadata);
+}
+
 async function loadPaidIntent(paymentIntentId) {
   if (!paymentIntentId || !/^pi_[A-Za-z0-9]+$/.test(paymentIntentId)) {
     return { error: json(403, { valid: false, error: 'A valid payment reference is required.' }) };
   }
 
   try {
-    const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+    const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId, { expand: ['invoice'] });
     const paid = paymentIntent.status === 'succeeded'
-      && paymentIntent.metadata
-      && paymentIntent.metadata.product === 'the-pitch-edit';
+      && (hasPitchEditAccess(paymentIntent.metadata) || await invoiceOrSubscriptionUnlocks(paymentIntent));
 
     if (!paid) {
       return { error: json(403, { valid: false, error: 'This payment could not be verified.' }) };

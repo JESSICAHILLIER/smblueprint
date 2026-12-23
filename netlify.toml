@@ -14,3 +14,15 @@
   to = "/index.html"
   status = 404
   force = true
+
+[[redirects]]
+  from = "/smmblueprint"
+  to = "/smblueprint"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/smmblueprint.html"
+  to = "/smblueprint"
+  status = 301
+  force = true

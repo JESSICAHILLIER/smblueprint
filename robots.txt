@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /payment
+Disallow: /pitch-edit-success
+Sitemap: https://plumpmarketing.co.uk/sitemap.xml
