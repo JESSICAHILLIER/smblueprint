@@ -10,18 +10,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --paper: #FFFFFF;
-    --white: #FFFFFF;
-    --ink: #111111;
-    --stone: #F6F4F0;
-    --mute: #5C5852;
-    --rule: rgba(17, 17, 17, 0.12);
-    --rule-strong: rgba(17, 17, 17, 0.28);
+    --canvas: #FAF8F5;
+    --surface: #FFFFFF;
+    --ink: #1C1917;
+    --mute: #57534E;
+    --line: #E8E2D9;
+    --bronze: #9A7B56;
+    --bronze-soft: #F5EFE6;
+    --espresso: #231F1D;
+    --espresso-hover: #3A332F;
+    --shadow: 0 10px 30px rgba(28, 25, 23, 0.05);
+    --danger: #9F2D2D;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    background: var(--paper);
+    background: var(--canvas);
     color: var(--ink);
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 400;
@@ -38,8 +42,12 @@
     align-items: center;
     gap: 12px 16px;
     padding: 16px 24px 14px;
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
   }
   .mast .brand {
     font-size: 13px;
@@ -60,113 +68,275 @@
     text-decoration: none;
     color: var(--mute);
   }
+  .mast nav a:hover { color: var(--ink); }
   .btn, .submit-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--ink);
+    background: var(--espresso);
     color: #fff;
     text-decoration: none;
     font-weight: 700;
     font-size: 13px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 16px 26px;
-    border: 1px solid var(--ink);
-    min-height: 50px;
+    border: 1px solid var(--espresso);
+    min-height: 52px;
     cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(35, 31, 29, 0.16);
   }
-  .btn:hover, .submit-btn:hover { background: #2a2a2a; }
+  .btn:hover, .submit-btn:hover { background: var(--espresso-hover); border-color: var(--espresso-hover); }
   .submit-btn { width: 100%; }
-  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    text-decoration: none;
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+  .btn-nav { min-height: 42px; padding: 10px 14px; font-size: 11px; box-shadow: none; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; }
+  h1 { font-size: clamp(2rem, 5vw, 3.15rem); }
+  h2 { font-size: 1.2rem; letter-spacing: -0.03em; }
+  h3 { font-size: 1.05rem; letter-spacing: -0.03em; line-height: 1.25; }
+  .kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin-bottom: 12px;
+  }
+  .mute { color: var(--mute); }
+  .page {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 28px 20px 56px;
+  }
+  .intro { max-width: 46ch; margin-bottom: 28px; }
+  .intro p { margin-top: 12px; color: var(--mute); }
+  .checkout-grid {
+    display: grid;
+    gap: 22px;
+  }
+  .surface {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 22px 20px;
+  }
+  .step-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .step-num {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 13px 18px;
-    min-height: 46px;
-    background: transparent;
+    color: var(--bronze);
   }
-  .btn-nav { min-height: 42px; padding: 10px 14px; font-size: 11px; }
-  h1, h2, h3 { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
-  h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); }
-  h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); }
-  h3 { font-size: 1.15rem; letter-spacing: -0.03em; line-height: 1.2; }
-  .kicker {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--mute);
-    margin-bottom: 16px;
-  }
-  .wrap { width: min(720px, 100%); margin: 0 auto; padding: 36px 24px 64px; }
-  .wide { width: min(980px, 100%); margin: 0 auto; padding: 36px 24px 64px; }
-  .mute { color: var(--mute); }
-  .panel, .plan-card, .addon-card, .order-card, .download-card {
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    padding: 20px 0;
-    margin-bottom: 8px;
-    background: transparent;
-  }
-  .plan-card, .addon-card { cursor: pointer; }
-  .plan-card.selected, .addon-card.selected { background: var(--stone); padding-left: 16px; padding-right: 16px; }
-  .plan-card-top, .addon-top, .order-card, .download-card {
+  .plans { display: grid; gap: 12px; }
+  .plan-card, .addon-card {
+    width: 100%;
     display: grid;
+    grid-template-columns: 22px 1fr;
     gap: 14px;
-    align-items: start;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    color: inherit;
+    box-shadow: none;
   }
-  .plan-card-top { grid-template-columns: 1fr auto; }
-  .addon-top, .download-card { grid-template-columns: 64px 1fr; }
-  .addon-top img, .download-card img { width: 64px; height: 90px; object-fit: cover; }
-  .plan-price, .order-price { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.04em; }
+  .plan-card:hover, .addon-card:hover { border-color: #cfc4b6; }
+  .plan-card.selected, .addon-card.selected {
+    background: var(--bronze-soft);
+    border-color: var(--bronze);
+    box-shadow: 0 0 0 1px var(--bronze);
+  }
+  .plan-radio, .addon-check {
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    border: 1.5px solid #c4bbb0;
+    background: #fff;
+    flex: none;
+  }
+  .plan-radio { border-radius: 50%; }
+  .addon-check { border-radius: 5px; }
+  .plan-card.selected .plan-radio {
+    border-color: var(--bronze);
+    background: var(--bronze);
+    box-shadow: inset 0 0 0 4px #fff;
+  }
+  .addon-card.selected .addon-check {
+    border-color: var(--bronze);
+    background: var(--bronze);
+    box-shadow: inset 0 0 0 3px #fff;
+  }
+  .plan-card-top, .addon-top {
+    display: grid;
+    gap: 10px;
+  }
+  .plan-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .micro {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--bronze);
+  }
+  .plan-price, .order-price {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
   .plan-note, .fine-print, .note { font-size: 13px; color: var(--mute); line-height: 1.55; }
+  .addon-card { grid-template-columns: 22px 72px 1fr; align-items: start; margin-top: 4px; }
+  .addon-card img {
+    width: 72px;
+    height: 102px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+  .addon-card input { width: 16px; height: 16px; accent-color: var(--espresso); vertical-align: middle; margin-right: 6px; }
   .panel { display: none; }
   .panel.active { display: block; }
   .panel.hidden { display: none; }
   .form-label, label.field-label {
     display: block;
-    font-size: 11px;
-    letter-spacing: 0.16em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 700;
     margin-bottom: 8px;
+    color: var(--ink);
   }
-  .field-group { margin-bottom: 18px; }
+  .field-group { margin-bottom: 16px; }
   .field-group input, input[type="text"], input[type="email"], input[type="tel"], select {
     width: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--rule);
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
     font-size: 16px;
     color: var(--ink);
     background: #fff;
   }
-  .disclosure { background: var(--stone); padding: 12px 14px; font-size: 14px; margin-bottom: 18px; }
-  .payment-methods { display: grid; gap: 0; margin-bottom: 16px; }
+  .field-group input:focus {
+    outline: 2px solid rgba(154, 123, 86, 0.35);
+    border-color: var(--bronze);
+  }
+  .disclosure {
+    background: var(--bronze-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .payment-methods { display: grid; gap: 10px; margin-bottom: 16px; }
   .payment-method-option {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     width: 100%;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--rule);
-    padding: 16px 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
     cursor: pointer;
     text-align: left;
+    color: inherit;
   }
-  .payment-method-option.selected { font-weight: 700; }
-  .includes { margin-top: 28px; }
-  .include-item { padding: 12px 0; border-bottom: 1px solid var(--rule); }
-  .legal-site-footer { background: var(--ink); color: #fff; padding: 36px 24px 48px; }
+  .payment-method-option.selected {
+    background: var(--bronze-soft);
+    border-color: var(--bronze);
+    font-weight: 700;
+  }
+  .pay-brands { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .pay-brand {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mute);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 6px;
+    background: #fff;
+  }
+  .side-stack { display: grid; gap: 16px; }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .summary-row strong { font-weight: 700; }
+  .summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 14px;
+    font-size: 15px;
+  }
+  .summary-total .order-price { font-size: 1.7rem; }
+  .include-item {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .include-item:last-child { border-bottom: 0; }
+  .include-mark {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    border-radius: 50%;
+    background: var(--bronze-soft);
+    border: 1px solid var(--bronze);
+    position: relative;
+  }
+  .include-mark:after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 2px;
+    width: 5px;
+    height: 8px;
+    border: solid var(--bronze);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .jess-card {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .jess-card img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+  .trust-line {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--mute);
+    line-height: 1.6;
+  }
+  .legal-site-footer { background: var(--espresso); color: #fff; padding: 36px 24px 48px; }
   .legal-footer-inner { max-width: 820px; margin: 0 auto; }
   .legal-footer-company, .legal-footer-contact { font-size: 12px; line-height: 1.65; color: rgba(255,255,255,0.72); margin-bottom: 12px; }
   .legal-footer-company strong { color: #fff; }
@@ -174,23 +344,33 @@
   .legal-footer-links { display: flex; flex-wrap: wrap; gap: 12px 18px; margin: 8px 0 14px; }
   .legal-footer-links a { font-size: 12px; }
   .legal-footer-copy { font-size: 11px; color: rgba(255,255,255,0.45); }
-  .legal-section { padding: 22px 0; border-bottom: 1px solid var(--rule); }
-  .legal-section p, .legal-section li { color: var(--mute); }
-  .legal-section strong { color: var(--ink); }
-  .details { display: grid; gap: 10px; margin: 16px 0; }
-  .detail { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
-  .notice { background: var(--stone); padding: 14px; margin-top: 12px; }
-  .hidden { display: none !important; }
+  .hidden, [hidden] { display: none !important; }
   .loading-wrap { text-align: center; padding: 24px 0; color: var(--mute); }
-  #details-message, #payment-message, #full-payment-method-message, #payment-method-message { color: #b42318; font-size: 13px; margin-bottom: 12px; display: none; }
+  #details-message, #payment-message, #full-payment-method-message, #payment-method-message {
+    color: var(--danger);
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .terms-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 16px 0;
+  }
+  .terms-row input { margin-top: 3px; accent-color: var(--espresso); }
+  .later-link { margin-top: 18px; }
+  .later-link a { color: var(--bronze); font-weight: 600; }
   @media (min-width: 900px) {
     .mast { display: flex; justify-content: space-between; align-items: center; padding: 18px 40px 16px; }
     .mast nav { grid-column: auto; }
-    .wrap, .wide { padding: 56px 40px 80px; }
-    .details { grid-template-columns: 1fr 1fr; }
+    .page { padding: 40px 40px 80px; }
+    .checkout-grid { grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr); align-items: start; gap: 28px; }
+    .side-stack { position: sticky; top: 92px; }
+    .surface { padding: 26px 24px; }
+    .plan-card-top { grid-template-columns: 1fr auto; align-items: start; }
+    .plan-price { text-align: right; }
   }
-
-
 </style>
 
 <script src="https://js.stripe.com/v3/"></script>
@@ -213,248 +393,6 @@ fbq('track', 'PageView');
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wme11alqzr");
 </script>
-<script>
-  const PLANS = {
-    full: {
-      label: 'Pay in Full',
-      value: 5499,
-      today: 5499,
-      button: 'Pay AED 5,499 now',
-      disclosure: 'Pay <strong>AED 5,499</strong> today to enrol in The Dubai Social Media Blueprint. Pay by card or Apple Pay, or choose Tamara to split it.',
-      finePrint: 'Refunds and cancellations are handled under our published Refund & Cancellation Policy and applicable law.'
-    },
-    plan3x: {
-      label: 'Split in 3',
-      value: 2000,
-      today: 2000,
-      button: 'Pay first AED 2,000 now',
-      disclosure: 'First payment of <strong>AED 2,000</strong> today. Two further payments of AED 2,000 will automatically charge to this card on the same date each month (<strong>AED 6,000 total</strong>). Payments stop automatically after the third.',
-      finePrint: 'Your first payment secures your place. Two further AED 2,000 payments auto-charge monthly, then stop. Refunds and cancellations are handled under our published Refund & Cancellation Policy and applicable law.'
-    },
-    plan6x: {
-      label: 'Split in 6',
-      value: 1000,
-      today: 1000,
-      button: 'Pay first AED 1,000 now',
-      disclosure: 'First payment of <strong>AED 1,000</strong> today. Five further payments of AED 1,000 will automatically charge to this card on the same date each month (<strong>AED 6,000 total</strong>). Payments stop automatically after the sixth.',
-      finePrint: 'Your first payment secures your place. Five further AED 1,000 payments auto-charge monthly, then stop. Refunds and cancellations are handled under our published Refund & Cancellation Policy and applicable law.'
-    }
-  };
-  const PLAN_ALIASES = { deposit: 'full' };
-  const ENDPOINTS = {
-    full: '/.netlify/functions/create-full-5499',
-    plan3x: '/.netlify/functions/create-monthly-3x2000',
-    plan6x: '/.netlify/functions/create-monthly-6x1000'
-  };
-  let selectedPlan = null;
-  let includePitchEdit = false;
-  let elements, stripe, stripeReady, paymentElementMounted = false;
-
-  function pitchOn() { return document.getElementById('pitch-edit-addon').checked; }
-  function todayAmount(planKey) {
-    const base = PLANS[planKey].today;
-    return pitchOn() ? base + 135 : base;
-  }
-  function formatAed(n) { return n.toLocaleString('en-GB'); }
-  function currentButtonLabel() {
-    if (!selectedPlan) return 'Pay now';
-    const amount = todayAmount(selectedPlan);
-    if (selectedPlan === 'full') return 'Pay AED ' + formatAed(amount) + ' now';
-    return 'Pay first AED ' + formatAed(amount) + ' now';
-  }
-  function currentDisclosure() {
-    const meta = PLANS[selectedPlan];
-    if (!pitchOn()) return meta.disclosure;
-    if (selectedPlan === 'full') return 'Pay <strong>AED 5,634</strong> today: AED 5,499 for The Dubai Social Media Blueprint, plus AED 135 for The Pitch Edit.';
-    if (selectedPlan === 'plan3x') return 'First payment of <strong>AED 2,135</strong> today, including The Pitch Edit. Two further payments of AED 2,000 will automatically charge on the same date each month.';
-    return 'First payment of <strong>AED 1,135</strong> today, including The Pitch Edit. Five further payments of AED 1,000 will automatically charge on the same date each month.';
-  }
-  function refreshCheckoutCopy() {
-    includePitchEdit = pitchOn();
-    document.getElementById('addon-card').classList.toggle('selected', includePitchEdit);
-    document.getElementById('order-summary').textContent = selectedPlan
-      ? PLANS[selectedPlan].label + (includePitchEdit ? ' + The Pitch Edit' : '') + ' · AED ' + formatAed(todayAmount(selectedPlan)) + ' today'
-      : 'Choose a payment option';
-    if (selectedPlan) {
-      document.getElementById('disclosure-text').innerHTML = currentDisclosure();
-      document.getElementById('fine-print-plan').textContent = PLANS[selectedPlan].finePrint;
-    }
-    const submit = document.getElementById('submit-btn');
-    if (submit) submit.textContent = currentButtonLabel();
-  }
-
-  function getStripe() {
-    if (!stripeReady) {
-      stripeReady = fetch('/.netlify/functions/stripe-config')
-        .then(r => r.json())
-        .then(d => {
-          if (!d.publishableKey) throw new Error('Checkout is not available right now. Please message Jess on WhatsApp.');
-          stripe = Stripe(d.publishableKey);
-          return stripe;
-        })
-        .catch(err => { stripeReady = null; throw err; });
-    }
-    return stripeReady;
-  }
-  getStripe().catch(() => {});
-
-  function selectPlan(planKey, opts) {
-    opts = opts || {};
-    const card = document.querySelector('.plan-card[data-plan="' + planKey + '"]');
-    if (!card) return;
-    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
-    card.classList.add('selected');
-    selectedPlan = planKey;
-    refreshCheckoutCopy();
-    document.getElementById('details-panel').classList.add('active');
-    document.getElementById('payment-panel').classList.remove('active');
-    document.getElementById('full-payment-method-panel').classList.remove('active');
-    document.getElementById('tamara-details').style.display = 'none';
-    document.getElementById('method-card').classList.add('selected');
-    document.getElementById('method-tamara').classList.remove('selected');
-    if (opts.scroll !== false) document.getElementById('details-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    gtag('event', 'select_plan', { plan: selectedPlan, source: opts.source || 'click' });
-    fbq('trackCustom', 'PlanSelected', { plan: selectedPlan });
-  }
-
-  document.querySelectorAll('.plan-card').forEach(card => card.addEventListener('click', () => selectPlan(card.dataset.plan)));
-  document.getElementById('pitch-edit-addon').addEventListener('change', () => {
-    refreshCheckoutCopy();
-    paymentElementMounted = false;
-    document.getElementById('payment-panel').classList.remove('active');
-  });
-  document.getElementById('addon-card').addEventListener('click', (event) => {
-    if (event.target.id === 'pitch-edit-addon') return;
-    const box = document.getElementById('pitch-edit-addon');
-    box.checked = !box.checked;
-    box.dispatchEvent(new Event('change'));
-  });
-
-  (function autoSelectFromUrl() {
-    const params = new URLSearchParams(window.location.search);
-    let plan = params.get('plan');
-    if (plan && PLAN_ALIASES[plan]) plan = PLAN_ALIASES[plan];
-    if (plan && PLANS[plan]) setTimeout(() => selectPlan(plan, { scroll: true, source: 'url_param' }), 300);
-  })();
-
-  async function loadCardCheckout() {
-    const name = document.getElementById('full-name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    document.getElementById('payment-panel').classList.add('active');
-    document.getElementById('loading').style.display = 'block';
-    document.getElementById('payment-form').style.display = 'none';
-    const response = await fetch(ENDPOINTS[selectedPlan], {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, includePitchEdit: pitchOn() })
-    });
-    const data = await response.json();
-    if (!response.ok || data.error || !data.clientSecret) throw new Error(data.error || 'Unable to load checkout. Please refresh or message Jess on WhatsApp.');
-    const checkoutEventId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
-    fbq('track', 'InitiateCheckout', { content_name: PLANS[selectedPlan].label, content_type: 'product', value: todayAmount(selectedPlan), currency: 'AED' }, { eventID: checkoutEventId });
-    await getStripe();
-    elements = stripe.elements({
-      clientSecret: data.clientSecret,
-      appearance: {
-        theme: 'stripe',
-        variables: {
-          colorPrimary: '#111111',
-          colorBackground: '#FFFFFF',
-          colorText: '#111111',
-          colorDanger: '#b42318',
-          fontFamily: 'Plus Jakarta Sans, sans-serif',
-          borderRadius: '0px'
-        }
-      }
-    });
-    const paymentElement = elements.create('payment', { paymentMethodOrder: ['apple_pay', 'google_pay', 'card'], wallets: { applePay: 'auto', googlePay: 'auto' } });
-    document.getElementById('payment-element').innerHTML = '';
-    paymentElement.mount('#payment-element');
-    paymentElementMounted = true;
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('payment-form').style.display = 'block';
-    document.getElementById('submit-btn').textContent = currentButtonLabel();
-    document.getElementById('payment-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  document.getElementById('details-continue-btn').addEventListener('click', async () => {
-    const name = document.getElementById('full-name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const msg = document.getElementById('details-message');
-    const btn = document.getElementById('details-continue-btn');
-    if (!selectedPlan) { msg.textContent = 'Please choose a payment option.'; msg.style.display = 'block'; return; }
-    if (!name || !email) { msg.textContent = 'Please enter your name and email address.'; msg.style.display = 'block'; return; }
-    msg.style.display = 'none';
-    if (selectedPlan === 'full') {
-      document.getElementById('full-payment-method-panel').classList.add('active');
-      document.getElementById('payment-panel').classList.remove('active');
-      document.getElementById('full-payment-method-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    btn.disabled = true; btn.textContent = 'Loading...';
-    try { await loadCardCheckout(); }
-    catch (err) { msg.textContent = err.message || 'Unable to load checkout.'; msg.style.display = 'block'; }
-    finally { btn.disabled = false; btn.textContent = 'Continue to payment'; }
-  });
-
-  document.getElementById('method-card').addEventListener('click', async () => {
-    document.getElementById('method-card').classList.add('selected');
-    document.getElementById('method-tamara').classList.remove('selected');
-    document.getElementById('tamara-details').style.display = 'none';
-    const methodMsg = document.getElementById('full-payment-method-message');
-    methodMsg.style.display = 'none';
-    try { await loadCardCheckout(); }
-    catch (err) { methodMsg.textContent = err.message || 'Unable to load card checkout.'; methodMsg.style.display = 'block'; }
-  });
-  document.getElementById('method-tamara').addEventListener('click', () => {
-    document.getElementById('method-card').classList.remove('selected');
-    document.getElementById('method-tamara').classList.add('selected');
-    document.getElementById('payment-panel').classList.remove('active');
-    document.getElementById('tamara-details').style.display = 'block';
-  });
-  document.getElementById('tamara-continue-btn').addEventListener('click', async () => {
-    const name = document.getElementById('full-name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const methodMsg = document.getElementById('full-payment-method-message');
-    const btn = document.getElementById('tamara-continue-btn');
-    try {
-      if (!phone) throw new Error('Please enter your mobile number.');
-      if (!document.getElementById('tamara-terms-checkbox').checked) throw new Error('Please agree to the Terms & Conditions before proceeding.');
-      methodMsg.style.display = 'none'; btn.disabled = true; btn.textContent = 'Loading...';
-      const normalisedPhone = phone.replace(/[^0-9]/g, '');
-      const eligibility = await fetch('/.netlify/functions/tamara-eligibility', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, phone: normalisedPhone }) }).then(async (response) => ({ ok: response.ok, data: await response.json() }));
-      if (eligibility.ok && eligibility.data.eligible === false) throw new Error('Tamara is not available for this checkout at the moment. Please pay by card or message Jess for support.');
-      const checkout = await fetch('/.netlify/functions/tamara-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, phone: normalisedPhone, includePitchEdit: pitchOn() }) }).then(async (response) => ({ ok: response.ok, data: await response.json() }));
-      if (!checkout.ok || !checkout.data.checkoutUrl) throw new Error(checkout.data.error || 'Unable to start Tamara checkout.');
-      window.location.assign(checkout.data.checkoutUrl);
-    } catch (err) {
-      methodMsg.textContent = err.message || 'Unable to start Tamara checkout.';
-      methodMsg.style.display = 'block';
-      btn.disabled = false; btn.textContent = 'Continue with Tamara';
-    }
-  });
-
-  document.getElementById('payment-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('submit-btn');
-    const msg = document.getElementById('payment-message');
-    if (!document.getElementById('terms-checkbox').checked) { msg.textContent = 'Please agree to the Terms & Conditions before proceeding.'; msg.style.display = 'block'; return; }
-    btn.disabled = true; btn.textContent = 'Processing...'; msg.style.display = 'none';
-    const name = document.getElementById('full-name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const addon = pitchOn() ? '&pitch_edit=1' : '';
-    const { error } = await stripe.confirmPayment({
-      elements,
-      confirmParams: {
-        return_url: 'https://plumpmarketing.co.uk/thankyou?plan=' + selectedPlan + '&value=' + todayAmount(selectedPlan) + addon,
-        payment_method_data: { billing_details: { name: name, email: email } }
-      }
-    });
-    if (error) { msg.textContent = error.message; msg.style.display = 'block'; btn.disabled = false; btn.textContent = currentButtonLabel(); }
-  });
-</script>
-
 </head>
 <body>
 <header class="mast">
@@ -467,81 +405,180 @@ fbq('track', 'PageView');
   <a class="btn btn-nav" href="/smblueprint">Explore the Blueprint</a>
 </header>
 
-<main class="wrap">
-  <p class="kicker">January 2027 intake</p>
-  <h1>Enrol in the Blueprint.</h1>
-  <p class="mute" style="margin:16px 0 28px;max-width:42ch;">Choose how you pay. Every option includes the training, private kickoff, weekly coaching, feedback and The Dubai Brand Briefs Board.</p>
-  <div class="plans" id="plans">
-    <div class="plan-card" data-plan="full">
-      <div class="plan-card-top">
-        <div><h3>Pay in full</h3><p class="plan-note">One payment today by card or Apple Pay, or split it with Tamara.</p></div>
-        <div><div class="plan-price">5,499</div><div class="plan-note">AED today</div></div>
-      </div>
-    </div>
-    <div class="plan-card" data-plan="plan3x">
-      <div class="plan-card-top">
-        <div><h3>Split in 3</h3><p class="plan-note">3 monthly payments of AED 2,000. AED 6,000 total.</p></div>
-        <div><div class="plan-price">2,000</div><div class="plan-note">AED x 3</div></div>
-      </div>
-    </div>
-    <div class="plan-card" data-plan="plan6x">
-      <div class="plan-card-top">
-        <div><h3>Split in 6</h3><p class="plan-note">6 monthly payments of AED 1,000. AED 6,000 total.</p></div>
-        <div><div class="plan-price">1,000</div><div class="plan-note">AED x 6</div></div>
-      </div>
-    </div>
+<main class="page">
+  <div class="intro">
+    <p class="kicker">January 2027 intake</p>
+    <h1>Enrol in the Blueprint.</h1>
+    <p>Choose how you pay. Every option includes the training, private kickoff, weekly coaching, feedback and The Dubai Brand Briefs Board.</p>
   </div>
-  <label class="addon-card" id="addon-card">
-    <div class="addon-top">
-      <img src="pitch-edit-cover.jpg" alt="The Pitch Edit cover" width="900" height="1273"/>
-      <div>
-        <h3>Add The Pitch Edit (+ AED 135 today)</h3>
-        <p class="plan-note">Add Jess's 30-page UAE UGC Pitch Guide to your enrolment for instant PDF download right after checkout, including real pitch templates, follow-up scripts, and Dubai rate benchmarks.</p>
-        <p style="margin-top:10px;"><input type="checkbox" id="pitch-edit-addon"/> <strong>Include The Pitch Edit</strong></p>
-      </div>
+
+  <div class="checkout-grid">
+    <div class="checkout-main">
+      <section class="surface" aria-labelledby="plan-heading">
+        <div class="step-head">
+          <div>
+            <p class="step-num">Step 1</p>
+            <h2 id="plan-heading">Choose your plan</h2>
+          </div>
+        </div>
+        <div class="plans" id="plans">
+          <button class="plan-card" data-plan="full" type="button" aria-pressed="false">
+            <span class="plan-radio" aria-hidden="true"></span>
+            <span class="plan-card-top">
+              <span>
+                <span class="plan-meta"><span class="micro">Save AED 501</span></span>
+                <h3>Pay in Full</h3>
+                <p class="plan-note">One payment today by card or Apple Pay, or split it with Tamara.</p>
+              </span>
+              <span>
+                <span class="plan-price">AED 5,499</span>
+                <span class="plan-note">today</span>
+              </span>
+            </span>
+          </button>
+          <button class="plan-card" data-plan="plan3x" type="button" aria-pressed="false">
+            <span class="plan-radio" aria-hidden="true"></span>
+            <span class="plan-card-top">
+              <span>
+                <span class="plan-meta"><span class="micro">Most popular</span></span>
+                <h3>Split in 3</h3>
+                <p class="plan-note">3 monthly payments of AED 2,000. AED 6,000 total.</p>
+              </span>
+              <span>
+                <span class="plan-price">AED 2,000</span>
+                <span class="plan-note">x 3</span>
+              </span>
+            </span>
+          </button>
+          <button class="plan-card" data-plan="plan6x" type="button" aria-pressed="false">
+            <span class="plan-radio" aria-hidden="true"></span>
+            <span class="plan-card-top">
+              <span>
+                <span class="plan-meta"><span class="micro">Lowest monthly</span></span>
+                <h3>Split in 6</h3>
+                <p class="plan-note">6 monthly payments of AED 1,000. AED 6,000 total.</p>
+              </span>
+              <span>
+                <span class="plan-price">AED 1,000</span>
+                <span class="plan-note">x 6</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="surface" style="margin-top:16px;" aria-labelledby="addon-heading">
+        <div class="step-head">
+          <div>
+            <p class="step-num">Optional</p>
+            <h2 id="addon-heading">Add The Pitch Edit</h2>
+          </div>
+        </div>
+        <div class="addon-card" id="addon-card" role="checkbox" aria-checked="false" tabindex="0">
+          <span class="addon-check" aria-hidden="true"></span>
+          <img src="pitch-edit-cover.jpg" alt="The Pitch Edit cover" width="900" height="1273"/>
+          <div>
+            <h3>The Pitch Edit (+ AED 135)</h3>
+            <p class="plan-note">Add Jess's 30-page UAE UGC Pitch Guide to your enrolment for instant PDF download right after checkout, including real pitch templates, follow-up scripts, and Dubai rate benchmarks.</p>
+            <p style="margin-top:10px;"><input type="checkbox" id="pitch-edit-addon"/> <strong>Include The Pitch Edit</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="surface panel active" id="details-panel" style="margin-top:16px;" aria-labelledby="details-heading">
+        <div class="step-head">
+          <div>
+            <p class="step-num">Step 2</p>
+            <h2 id="details-heading">Your details</h2>
+          </div>
+        </div>
+        <div class="disclosure" id="disclosure-text">Choose a payment option above to continue.</div>
+        <div id="details-message"></div>
+        <div class="field-group"><label class="field-label" for="full-name">Full name</label><input id="full-name" type="text" placeholder="Your full name" required/></div>
+        <div class="field-group"><label class="field-label" for="email">Email address</label><input id="email" type="email" placeholder="your@email.com" required/></div>
+        <div class="field-group"><label class="field-label" for="details-phone">Phone / WhatsApp</label><input id="details-phone" type="tel" placeholder="971 50 123 4567"/></div>
+        <button class="submit-btn" id="details-continue-btn" type="button">Continue to payment</button>
+      </section>
+
+      <section class="surface panel" id="full-payment-method-panel" style="margin-top:16px;" aria-labelledby="method-heading">
+        <div class="step-head">
+          <div>
+            <p class="step-num">Step 3</p>
+            <h2 id="method-heading">Payment method</h2>
+          </div>
+        </div>
+        <div id="full-payment-method-message"></div>
+        <div class="payment-methods">
+          <button class="payment-method-option selected" id="method-card" type="button">
+            <span>Card or Apple Pay</span>
+            <span class="pay-brands"><span class="pay-brand">Visa</span><span class="pay-brand">Mastercard</span><span class="pay-brand">Apple Pay</span></span>
+          </button>
+          <button class="payment-method-option" id="method-tamara" type="button">
+            <span>Pay later with Tamara</span>
+            <img alt="Tamara" src="tamaralogo.webp" style="height:20px;width:auto"/>
+          </button>
+        </div>
+        <div id="tamara-details" style="display:none;padding-top:8px;">
+          <div class="field-group"><label class="field-label" for="phone">Mobile number</label><input id="phone" type="tel" placeholder="971 50 123 4567"/></div>
+          <label class="terms-row"><input id="tamara-terms-checkbox" type="checkbox"/><span class="plan-note">I have read and agree to the <a href="/terms">Terms &amp; Conditions</a>, and I have reviewed the <a href="/refund-policy">Refund &amp; Cancellation Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</span></label>
+          <button class="submit-btn" id="tamara-continue-btn" type="button">Continue with Tamara</button>
+        </div>
+      </section>
+
+      <section class="surface panel" id="payment-panel" style="margin-top:16px;">
+        <div class="step-head">
+          <div>
+            <p class="step-num">Step 3</p>
+            <h2>Payment</h2>
+          </div>
+        </div>
+        <div class="loading-wrap" id="loading"><p>Loading secure checkout...</p></div>
+        <form id="payment-form" style="display:none;">
+          <div id="payment-element"></div>
+          <div id="payment-message"></div>
+          <label class="terms-row"><input id="terms-checkbox" type="checkbox" required/><span class="plan-note">I have read and agree to the <a href="/terms">Terms &amp; Conditions</a>, and I have reviewed the <a href="/refund-policy">Refund &amp; Cancellation Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</span></label>
+          <button class="submit-btn" id="submit-btn">Pay now</button>
+          <p class="plan-note" style="margin-top:16px;">Having trouble paying? Message Jess on <a href="https://wa.me/971505768318">WhatsApp</a> or DM <a href="https://instagram.com/jessfromplump">@jessfromplump</a>.</p>
+        </form>
+      </section>
+
+      <p class="fine-print" id="fine-print-plan" style="margin-top:18px;">Digital-course purchases are generally non-refundable once access has been issued, except where a refund or other remedy is required by applicable law.</p>
+      <p class="plan-note later-link">Not ready for the full Blueprint yet? Start with <a href="/pitch-edit">The Pitch Edit (AED 135)</a>.</p>
     </div>
-  </label>
-  <p class="plan-note" id="order-summary" style="margin:16px 0 24px;">Choose a payment option</p>
-  <div class="panel" id="details-panel">
-    <span class="form-label">Your details</span>
-    <div class="disclosure" id="disclosure-text"></div>
-    <div id="details-message"></div>
-    <div class="field-group"><label for="full-name">Full name</label><input id="full-name" type="text" placeholder="Your full name" required/></div>
-    <div class="field-group"><label for="email">Email address</label><input id="email" type="email" placeholder="your@email.com" required/></div>
-    <button class="submit-btn" id="details-continue-btn" type="button">Continue to payment</button>
-  </div>
-  <div class="panel" id="full-payment-method-panel">
-    <span class="form-label">Choose payment method</span>
-    <div id="full-payment-method-message"></div>
-    <div class="payment-methods">
-      <button class="payment-method-option selected" id="method-card" type="button"><span>Card or Apple Pay</span><span class="plan-note">Visa, Mastercard, Apple Pay</span></button>
-      <button class="payment-method-option" id="method-tamara" type="button"><span>Pay later with Tamara</span><img alt="Tamara" src="tamaralogo.webp" style="height:20px;width:auto"/></button>
-    </div>
-    <div id="tamara-details" style="display:none;padding-top:16px;">
-      <div class="field-group"><label for="phone">Mobile number</label><input id="phone" type="tel" placeholder="971 50 123 4567"/></div>
-      <label style="display:flex;gap:12px;align-items:flex-start;margin:16px 0;"><input id="tamara-terms-checkbox" type="checkbox" style="margin-top:3px;accent-color:#111;"/><span class="plan-note">I have read and agree to the <a href="/terms">Terms &amp; Conditions</a>, and I have reviewed the <a href="/refund-policy">Refund &amp; Cancellation Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</span></label>
-      <button class="submit-btn" id="tamara-continue-btn" type="button">Continue with Tamara</button>
-    </div>
-  </div>
-  <div class="panel" id="payment-panel">
-    <span class="form-label">Payment</span>
-    <div class="loading-wrap" id="loading"><p>Loading secure checkout...</p></div>
-    <form id="payment-form" style="display:none;">
-      <div id="payment-element"></div>
-      <div id="payment-message"></div>
-      <label style="display:flex;gap:12px;align-items:flex-start;margin:16px 0;"><input id="terms-checkbox" type="checkbox" required style="margin-top:3px;accent-color:#111;"/><span class="plan-note">I have read and agree to the <a href="/terms">Terms &amp; Conditions</a>, and I have reviewed the <a href="/refund-policy">Refund &amp; Cancellation Policy</a> and <a href="/privacy-policy">Privacy Policy</a>.</span></label>
-      <button class="submit-btn" id="submit-btn">Pay now</button>
-      <p class="plan-note" style="margin-top:16px;">Having trouble paying? Message Jess on <a href="https://wa.me/971505768318">WhatsApp</a> or DM <a href="https://instagram.com/jessfromplump">@jessfromplump</a>.</p>
-    </form>
-  </div>
-  <p class="fine-print" id="fine-print-plan">Digital-course purchases are generally non-refundable once access has been issued, except where a refund or other remedy is required by applicable law.</p>
-  <p class="plan-note" style="margin-top:18px;">Not ready for the full Blueprint yet? Start with <a href="/pitch-edit">The Pitch Edit (AED 135)</a>.</p>
-  <div class="includes">
-    <p class="kicker">Your enrolment includes</p>
-    <div class="include-item"><strong>Social media management</strong><p class="plan-note">Strategy, content, performance and client delivery.</p></div>
-    <div class="include-item"><strong>UGC and content creation</strong><p class="plan-note">Filming, hooks, portfolios and brand outreach.</p></div>
-    <div class="include-item"><strong>Weekly live coaching with Jess</strong><p class="plan-note">Feedback on portfolio, pitches, pricing and questions.</p></div>
-    <div class="include-item"><strong>Lifetime access</strong><p class="plan-note">Core course materials and templates.</p></div>
+
+    <aside class="side-stack">
+      <section class="surface" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Order summary</h2>
+        <p class="plan-note" id="order-summary" style="margin:10px 0 8px;">Choose a payment option</p>
+        <div class="summary-row"><span>The Dubai Social Media Blueprint</span><strong id="summary-plan-price">AED 5,499</strong></div>
+        <div class="summary-row" id="summary-addon-row" hidden><span>The Pitch Edit, instant PDF</span><strong>AED 135</strong></div>
+        <div class="summary-row" id="summary-future-row" hidden><span id="summary-future-label">Future instalments</span><strong id="summary-future-value"></strong></div>
+        <div class="summary-total"><span>Due today</span><span class="order-price" id="summary-today">AED 5,499</span></div>
+        <p class="plan-note" id="summary-unlock" hidden style="margin-top:10px;">The Pitch Edit PDF unlocks immediately after checkout.</p>
+      </section>
+
+      <section class="surface" aria-labelledby="includes-heading">
+        <h2 id="includes-heading">What's included</h2>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Lifetime core training across 7 monetisation routes</span></div>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Private 1-hour kickoff call</span></div>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Weekly live coaching</span></div>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Direct feedback</span></div>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Contracts and templates</span></div>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Community</span></div>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>The Dubai Brand Briefs Board</span></div>
+      </section>
+
+      <section class="surface">
+        <div class="jess-card">
+          <img src="jess.jpg" alt="Jess Hillier" width="144" height="144"/>
+          <div>
+            <h2>A note from Jess</h2>
+            <p class="plan-note" style="margin-top:8px;">I will meet you on the kickoff call, then we work through the training together in weekly coaching. If anything is unclear at checkout, message me on WhatsApp and I will help you finish enrolment.</p>
+          </div>
+        </div>
+        <p class="trust-line">Secure checkout with SSL, Stripe and Tamara. JH Marketing Services FZE, Licence No. 57338.</p>
+      </section>
+    </aside>
   </div>
 </main>
 
@@ -565,5 +602,344 @@ fbq('track', 'PageView');
     <div class="legal-footer-copy">© 2026 JH Marketing Services FZE. All rights reserved.</div>
   </div>
 </footer>
+
+<script>
+  const PLANS = {
+    full: {
+      label: 'Pay in Full',
+      value: 5499,
+      today: 5499,
+      button: 'Pay AED 5,499 now',
+      disclosure: 'Pay <strong>AED 5,499</strong> today to enrol in The Dubai Social Media Blueprint. Pay by card or Apple Pay, or choose Tamara to split it.',
+      finePrint: 'Refunds and cancellations are handled under our published Refund & Cancellation Policy and applicable law.',
+      future: ''
+    },
+    plan3x: {
+      label: 'Split in 3',
+      value: 2000,
+      today: 2000,
+      button: 'Pay first AED 2,000 now',
+      disclosure: 'First payment of <strong>AED 2,000</strong> today. Two further payments of AED 2,000 will automatically charge to this card on the same date each month (<strong>AED 6,000 total</strong>). Payments stop automatically after the third.',
+      finePrint: 'Your first payment secures your place. Two further AED 2,000 payments auto-charge monthly, then stop. Refunds and cancellations are handled under our published Refund & Cancellation Policy and applicable law.',
+      future: '2 x AED 2,000'
+    },
+    plan6x: {
+      label: 'Split in 6',
+      value: 1000,
+      today: 1000,
+      button: 'Pay first AED 1,000 now',
+      disclosure: 'First payment of <strong>AED 1,000</strong> today. Five further payments of AED 1,000 will automatically charge to this card on the same date each month (<strong>AED 6,000 total</strong>). Payments stop automatically after the sixth.',
+      finePrint: 'Your first payment secures your place. Five further AED 1,000 payments auto-charge monthly, then stop. Refunds and cancellations are handled under our published Refund & Cancellation Policy and applicable law.',
+      future: '5 x AED 1,000'
+    }
+  };
+  const PLAN_ALIASES = { deposit: 'full' };
+  const ENDPOINTS = {
+    full: '/.netlify/functions/create-full-5499',
+    plan3x: '/.netlify/functions/create-monthly-3x2000',
+    plan6x: '/.netlify/functions/create-monthly-6x1000'
+  };
+  let selectedPlan = null;
+  let includePitchEdit = false;
+  let elements, stripe, stripeReady, paymentElementMounted = false;
+
+  function $(id) { return document.getElementById(id); }
+  function pitchOn() {
+    const box = $('pitch-edit-addon');
+    return !!(box && box.checked);
+  }
+  function todayAmount(planKey) {
+    const base = PLANS[planKey].today;
+    return pitchOn() ? base + 135 : base;
+  }
+  function formatAed(n) { return n.toLocaleString('en-GB'); }
+  function currentButtonLabel() {
+    if (!selectedPlan) return 'Pay now';
+    const amount = todayAmount(selectedPlan);
+    if (selectedPlan === 'full') return 'Pay AED ' + formatAed(amount) + ' now';
+    return 'Pay first AED ' + formatAed(amount) + ' now';
+  }
+  function currentDisclosure() {
+    const meta = PLANS[selectedPlan];
+    if (!pitchOn()) return meta.disclosure;
+    if (selectedPlan === 'full') return 'Pay <strong>AED 5,634</strong> today: AED 5,499 for The Dubai Social Media Blueprint, plus AED 135 for The Pitch Edit.';
+    if (selectedPlan === 'plan3x') return 'First payment of <strong>AED 2,135</strong> today, including The Pitch Edit. Two further payments of AED 2,000 will automatically charge on the same date each month.';
+    return 'First payment of <strong>AED 1,135</strong> today, including The Pitch Edit. Five further payments of AED 1,000 will automatically charge on the same date each month.';
+  }
+  function refreshCheckoutCopy() {
+    includePitchEdit = pitchOn();
+    const addonCard = $('addon-card');
+    if (addonCard) {
+      addonCard.classList.toggle('selected', includePitchEdit);
+      addonCard.setAttribute('aria-checked', includePitchEdit ? 'true' : 'false');
+    }
+    const summary = $('order-summary');
+    if (summary) {
+      summary.textContent = selectedPlan
+        ? PLANS[selectedPlan].label + (includePitchEdit ? ' + The Pitch Edit' : '') + ' · AED ' + formatAed(todayAmount(selectedPlan)) + ' today'
+        : 'Choose a payment option';
+    }
+    const planPrice = $('summary-plan-price');
+    if (planPrice) planPrice.textContent = selectedPlan ? 'AED ' + formatAed(PLANS[selectedPlan].today) : 'AED 5,499';
+    const todayEl = $('summary-today');
+    if (todayEl) todayEl.textContent = 'AED ' + formatAed(selectedPlan ? todayAmount(selectedPlan) : (includePitchEdit ? 5634 : 5499));
+    const addonRow = $('summary-addon-row');
+    if (addonRow) addonRow.hidden = !includePitchEdit;
+    const unlock = $('summary-unlock');
+    if (unlock) unlock.hidden = !includePitchEdit;
+    const futureRow = $('summary-future-row');
+    const futureLabel = $('summary-future-label');
+    const futureValue = $('summary-future-value');
+    if (futureRow && futureLabel && futureValue) {
+      const future = selectedPlan ? PLANS[selectedPlan].future : '';
+      futureRow.hidden = !future;
+      futureLabel.textContent = 'Future instalments';
+      futureValue.textContent = future;
+    }
+    if (selectedPlan) {
+      const disclosure = $('disclosure-text');
+      const fine = $('fine-print-plan');
+      if (disclosure) disclosure.innerHTML = currentDisclosure();
+      if (fine) fine.textContent = PLANS[selectedPlan].finePrint;
+    }
+    const submit = $('submit-btn');
+    if (submit) submit.textContent = currentButtonLabel();
+  }
+
+  function getStripe() {
+    if (!stripeReady) {
+      stripeReady = fetch('/.netlify/functions/stripe-config')
+        .then(r => r.json())
+        .then(d => {
+          if (!d.publishableKey) throw new Error('Checkout is not available right now. Please message Jess on WhatsApp.');
+          stripe = Stripe(d.publishableKey);
+          return stripe;
+        })
+        .catch(err => { stripeReady = null; throw err; });
+    }
+    return stripeReady;
+  }
+
+  function selectPlan(planKey, opts) {
+    opts = opts || {};
+    const card = document.querySelector('.plan-card[data-plan="' + planKey + '"]');
+    if (!card) return;
+    document.querySelectorAll('.plan-card').forEach(c => {
+      c.classList.remove('selected');
+      c.setAttribute('aria-pressed', 'false');
+    });
+    card.classList.add('selected');
+    card.setAttribute('aria-pressed', 'true');
+    selectedPlan = planKey;
+    refreshCheckoutCopy();
+    const details = $('details-panel');
+    const payment = $('payment-panel');
+    const methods = $('full-payment-method-panel');
+    const tamara = $('tamara-details');
+    const methodCard = $('method-card');
+    const methodTamara = $('method-tamara');
+    if (details) details.classList.add('active');
+    if (payment) payment.classList.remove('active');
+    if (methods) methods.classList.remove('active');
+    if (tamara) tamara.style.display = 'none';
+    if (methodCard) methodCard.classList.add('selected');
+    if (methodTamara) methodTamara.classList.remove('selected');
+    if (opts.scroll !== false && details) details.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    gtag('event', 'select_plan', { plan: selectedPlan, source: opts.source || 'click' });
+    fbq('trackCustom', 'PlanSelected', { plan: selectedPlan });
+  }
+
+  function togglePitchEdit() {
+    const box = $('pitch-edit-addon');
+    if (!box) return;
+    box.checked = !box.checked;
+    box.dispatchEvent(new Event('change'));
+  }
+
+  async function loadCardCheckout() {
+    const name = $('full-name').value.trim();
+    const email = $('email').value.trim();
+    $('payment-panel').classList.add('active');
+    $('loading').style.display = 'block';
+    $('payment-form').style.display = 'none';
+    const response = await fetch(ENDPOINTS[selectedPlan], {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, includePitchEdit: pitchOn() })
+    });
+    const data = await response.json();
+    if (!response.ok || data.error || !data.clientSecret) throw new Error(data.error || 'Unable to load checkout. Please refresh or message Jess on WhatsApp.');
+    const checkoutEventId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+    fbq('track', 'InitiateCheckout', { content_name: PLANS[selectedPlan].label, content_type: 'product', value: todayAmount(selectedPlan), currency: 'AED' }, { eventID: checkoutEventId });
+    await getStripe();
+    elements = stripe.elements({
+      clientSecret: data.clientSecret,
+      appearance: {
+        theme: 'stripe',
+        variables: {
+          colorPrimary: '#231F1D',
+          colorBackground: '#FFFFFF',
+          colorText: '#1C1917',
+          colorDanger: '#9F2D2D',
+          fontFamily: 'Plus Jakarta Sans, sans-serif',
+          borderRadius: '10px'
+        }
+      }
+    });
+    const paymentElement = elements.create('payment', { paymentMethodOrder: ['apple_pay', 'google_pay', 'card'], wallets: { applePay: 'auto', googlePay: 'auto' } });
+    $('payment-element').innerHTML = '';
+    paymentElement.mount('#payment-element');
+    paymentElementMounted = true;
+    $('loading').style.display = 'none';
+    $('payment-form').style.display = 'block';
+    $('submit-btn').textContent = currentButtonLabel();
+    $('payment-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function initCheckout() {
+    getStripe().catch(() => {});
+    refreshCheckoutCopy();
+
+    document.querySelectorAll('.plan-card').forEach(card => {
+      card.addEventListener('click', () => selectPlan(card.dataset.plan));
+    });
+
+    const addonBox = $('pitch-edit-addon');
+    if (addonBox) {
+      addonBox.addEventListener('change', () => {
+        refreshCheckoutCopy();
+        paymentElementMounted = false;
+        const payment = $('payment-panel');
+        if (payment) payment.classList.remove('active');
+      });
+    }
+
+    const addonCard = $('addon-card');
+    if (addonCard) {
+      addonCard.addEventListener('click', (event) => {
+        if (event.target.id === 'pitch-edit-addon' || event.target.closest('a')) return;
+        togglePitchEdit();
+      });
+      addonCard.addEventListener('keydown', (event) => {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          togglePitchEdit();
+        }
+      });
+    }
+
+    (function autoSelectFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      let plan = params.get('plan');
+      if (plan && PLAN_ALIASES[plan]) plan = PLAN_ALIASES[plan];
+      if (plan && PLANS[plan]) setTimeout(() => selectPlan(plan, { scroll: true, source: 'url_param' }), 300);
+    })();
+
+    const continueBtn = $('details-continue-btn');
+    if (continueBtn) {
+      continueBtn.addEventListener('click', async () => {
+        const name = $('full-name').value.trim();
+        const email = $('email').value.trim();
+        const msg = $('details-message');
+        const btn = continueBtn;
+        if (!selectedPlan) { msg.textContent = 'Please choose a payment option.'; msg.style.display = 'block'; return; }
+        if (!name || !email) { msg.textContent = 'Please enter your name and email address.'; msg.style.display = 'block'; return; }
+        msg.style.display = 'none';
+        if (selectedPlan === 'full') {
+          $('full-payment-method-panel').classList.add('active');
+          $('payment-panel').classList.remove('active');
+          $('full-payment-method-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        btn.disabled = true; btn.textContent = 'Loading...';
+        try { await loadCardCheckout(); }
+        catch (err) { msg.textContent = err.message || 'Unable to load checkout.'; msg.style.display = 'block'; }
+        finally { btn.disabled = false; btn.textContent = 'Continue to payment'; }
+      });
+    }
+
+    const methodCard = $('method-card');
+    if (methodCard) {
+      methodCard.addEventListener('click', async () => {
+        $('method-card').classList.add('selected');
+        $('method-tamara').classList.remove('selected');
+        $('tamara-details').style.display = 'none';
+        const methodMsg = $('full-payment-method-message');
+        methodMsg.style.display = 'none';
+        try { await loadCardCheckout(); }
+        catch (err) { methodMsg.textContent = err.message || 'Unable to load card checkout.'; methodMsg.style.display = 'block'; }
+      });
+    }
+
+    const methodTamara = $('method-tamara');
+    if (methodTamara) {
+      methodTamara.addEventListener('click', () => {
+        $('method-card').classList.remove('selected');
+        $('method-tamara').classList.add('selected');
+        $('payment-panel').classList.remove('active');
+        $('tamara-details').style.display = 'block';
+        const detailsPhone = $('details-phone');
+        const tamaraPhone = $('phone');
+        if (detailsPhone && tamaraPhone && !tamaraPhone.value.trim() && detailsPhone.value.trim()) {
+          tamaraPhone.value = detailsPhone.value.trim();
+        }
+      });
+    }
+
+    const tamaraBtn = $('tamara-continue-btn');
+    if (tamaraBtn) {
+      tamaraBtn.addEventListener('click', async () => {
+        const name = $('full-name').value.trim();
+        const email = $('email').value.trim();
+        const phone = $('phone').value.trim();
+        const methodMsg = $('full-payment-method-message');
+        const btn = tamaraBtn;
+        try {
+          if (!phone) throw new Error('Please enter your mobile number.');
+          if (!$('tamara-terms-checkbox').checked) throw new Error('Please agree to the Terms & Conditions before proceeding.');
+          methodMsg.style.display = 'none'; btn.disabled = true; btn.textContent = 'Loading...';
+          const normalisedPhone = phone.replace(/[^0-9]/g, '');
+          const eligibility = await fetch('/.netlify/functions/tamara-eligibility', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, phone: normalisedPhone }) }).then(async (response) => ({ ok: response.ok, data: await response.json() }));
+          if (eligibility.ok && eligibility.data.eligible === false) throw new Error('Tamara is not available for this checkout at the moment. Please pay by card or message Jess for support.');
+          const checkout = await fetch('/.netlify/functions/tamara-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, phone: normalisedPhone, includePitchEdit: pitchOn() }) }).then(async (response) => ({ ok: response.ok, data: await response.json() }));
+          if (!checkout.ok || !checkout.data.checkoutUrl) throw new Error(checkout.data.error || 'Unable to start Tamara checkout.');
+          window.location.assign(checkout.data.checkoutUrl);
+        } catch (err) {
+          methodMsg.textContent = err.message || 'Unable to start Tamara checkout.';
+          methodMsg.style.display = 'block';
+          btn.disabled = false; btn.textContent = 'Continue with Tamara';
+        }
+      });
+    }
+
+    const paymentForm = $('payment-form');
+    if (paymentForm) {
+      paymentForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = $('submit-btn');
+        const msg = $('payment-message');
+        if (!$('terms-checkbox').checked) { msg.textContent = 'Please agree to the Terms & Conditions before proceeding.'; msg.style.display = 'block'; return; }
+        btn.disabled = true; btn.textContent = 'Processing...'; msg.style.display = 'none';
+        const name = $('full-name').value.trim();
+        const email = $('email').value.trim();
+        const addon = pitchOn() ? '&pitch_edit=1' : '';
+        const { error } = await stripe.confirmPayment({
+          elements,
+          confirmParams: {
+            return_url: 'https://plumpmarketing.co.uk/thankyou?plan=' + selectedPlan + '&value=' + todayAmount(selectedPlan) + addon,
+            payment_method_data: { billing_details: { name: name, email: email } }
+          }
+        });
+        if (error) { msg.textContent = error.message; msg.style.display = 'block'; btn.disabled = false; btn.textContent = currentButtonLabel(); }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCheckout);
+  } else {
+    initCheckout();
+  }
+</script>
 </body>
 </html>
