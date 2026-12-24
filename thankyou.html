@@ -212,6 +212,61 @@ fbq('track', 'PageView');
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wme11alqzr");
 </script>
+
+</head>
+<body>
+<header class="mast">
+  <a class="brand" href="/">Plump</a>
+  <nav aria-label="Primary">
+    <a href="/smblueprint">Blueprint</a>
+    <a href="/pitch-edit">Pitch Edit</a>
+    <a href="/masterclass">Masterclass</a>
+  </nav>
+  <a class="btn btn-nav" href="/smblueprint">Explore the Blueprint</a>
+</header>
+
+<main class="wrap">
+  <p class="kicker" id="payment-status-eyebrow">Checking your enrolment</p>
+  <h1 id="payment-status-heading">Checking your payment.</h1>
+  <p class="mute" id="payment-status-description" style="margin-top:16px;">We are checking your payment status. Please stay on this page for a moment.</p>
+  <p class="plan-note" id="payment-status-badge" style="margin-top:16px;">Checking payment confirmation</p>
+  <p class="plan-note" id="plan-note" style="display:none;margin-top:12px;"></p>
+  <div class="download-card hidden" id="pitch-edit-download" style="margin-top:28px;">
+    <img src="pitch-edit-cover.jpg" alt="The Pitch Edit cover" width="900" height="1273"/>
+    <div>
+      <h3>The Pitch Edit</h3>
+      <p class="note">Your add-on is confirmed. Download the PDF now.</p>
+      <a class="btn" id="pitch-edit-download-btn" href="#" style="margin-top:16px;">Download The Pitch Edit (PDF)</a>
+    </div>
+  </div>
+  <section style="margin-top:40px;">
+    <h2>What happens next</h2>
+    <div class="include-item"><strong>01 Check your inbox</strong><p class="plan-note">Once payment is confirmed, look out for your enrolment email with course access and next steps.</p></div>
+    <div class="include-item"><strong>02 Watch for Jess's message</strong><p class="plan-note">Keep an eye on your email for onboarding details, including coaching and community information.</p></div>
+  </section>
+  <p class="mute" style="margin-top:28px;">Questions? DM <a href="https://instagram.com/jessfromplump">@jessfromplump</a> or message Jess on <a href="https://wa.me/971505768318">WhatsApp</a>.</p>
+</main>
+
+<footer class="legal-site-footer">
+  <div class="legal-footer-inner">
+    <div class="legal-footer-company">
+      <strong>JH Marketing Services FZE</strong><br/>
+      Plump Marketing is operated by JH Marketing Services FZE, licensed by Ajman Free Zones Authority, United Arab Emirates. Licence No. 57338.
+    </div>
+    <div class="legal-footer-contact">
+      Customer support: <a href="mailto:hello@plumpmarketing.co.uk">hello@plumpmarketing.co.uk</a> · <a href="https://wa.me/971505768318" rel="noopener" target="_blank">+971 50 576 8318</a>
+      · <a href="https://instagram.com/jessfromplump" rel="noopener" target="_blank">@jessfromplump</a>
+    </div>
+    <nav aria-label="Legal and support" class="legal-footer-links">
+      <a href="/guides">Guides</a>
+      <a href="/contact">Contact</a>
+      <a href="/terms">Terms &amp; Conditions</a>
+      <a href="/refund-policy">Refund &amp; Cancellation Policy</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </nav>
+    <div class="legal-footer-copy">© 2026 JH Marketing Services FZE. All rights reserved.</div>
+  </div>
+</footer>
 <script>
   const params = new URLSearchParams(window.location.search);
   const selectedPlan = params.get('plan') || '';
@@ -289,62 +344,11 @@ fbq('track', 'PageView');
       renderStatus('pending', 'We could not confirm the payment status on this page yet. Please check your email or contact Jess for help before attempting another payment.');
     }
   }
-  document.addEventListener('DOMContentLoaded', checkStripePayment);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkStripePayment);
+  } else {
+    checkStripePayment();
+  }
 </script>
-
-</head>
-<body>
-<header class="mast">
-  <a class="brand" href="/">Plump</a>
-  <nav aria-label="Primary">
-    <a href="/smblueprint">Blueprint</a>
-    <a href="/pitch-edit">Pitch Edit</a>
-    <a href="/masterclass">Masterclass</a>
-  </nav>
-  <a class="btn btn-nav" href="/smblueprint">Explore the Blueprint</a>
-</header>
-
-<main class="wrap">
-  <p class="kicker" id="payment-status-eyebrow">Checking your enrolment</p>
-  <h1 id="payment-status-heading">Checking your payment.</h1>
-  <p class="mute" id="payment-status-description" style="margin-top:16px;">We are checking your payment status. Please stay on this page for a moment.</p>
-  <p class="plan-note" id="payment-status-badge" style="margin-top:16px;">Checking payment confirmation</p>
-  <p class="plan-note" id="plan-note" style="display:none;margin-top:12px;"></p>
-  <div class="download-card hidden" id="pitch-edit-download" style="margin-top:28px;">
-    <img src="pitch-edit-cover.jpg" alt="The Pitch Edit cover" width="900" height="1273"/>
-    <div>
-      <h3>The Pitch Edit</h3>
-      <p class="note">Your add-on is confirmed. Download the PDF now.</p>
-      <a class="btn" id="pitch-edit-download-btn" href="#" style="margin-top:16px;">Download The Pitch Edit (PDF)</a>
-    </div>
-  </div>
-  <section style="margin-top:40px;">
-    <h2>What happens next</h2>
-    <div class="include-item"><strong>01 Check your inbox</strong><p class="plan-note">Once payment is confirmed, look out for your enrolment email with course access and next steps.</p></div>
-    <div class="include-item"><strong>02 Watch for Jess's message</strong><p class="plan-note">Keep an eye on your email for onboarding details, including coaching and community information.</p></div>
-  </section>
-  <p class="mute" style="margin-top:28px;">Questions? DM <a href="https://instagram.com/jessfromplump">@jessfromplump</a> or message Jess on <a href="https://wa.me/971505768318">WhatsApp</a>.</p>
-</main>
-
-<footer class="legal-site-footer">
-  <div class="legal-footer-inner">
-    <div class="legal-footer-company">
-      <strong>JH Marketing Services FZE</strong><br/>
-      Plump Marketing is operated by JH Marketing Services FZE, licensed by Ajman Free Zones Authority, United Arab Emirates. Licence No. 57338.
-    </div>
-    <div class="legal-footer-contact">
-      Customer support: <a href="mailto:hello@plumpmarketing.co.uk">hello@plumpmarketing.co.uk</a> · <a href="https://wa.me/971505768318" rel="noopener" target="_blank">+971 50 576 8318</a>
-      · <a href="https://instagram.com/jessfromplump" rel="noopener" target="_blank">@jessfromplump</a>
-    </div>
-    <nav aria-label="Legal and support" class="legal-footer-links">
-      <a href="/guides">Guides</a>
-      <a href="/contact">Contact</a>
-      <a href="/terms">Terms &amp; Conditions</a>
-      <a href="/refund-policy">Refund &amp; Cancellation Policy</a>
-      <a href="/privacy-policy">Privacy Policy</a>
-    </nav>
-    <div class="legal-footer-copy">© 2026 JH Marketing Services FZE. All rights reserved.</div>
-  </div>
-</footer>
 </body>
 </html>
