@@ -211,33 +211,6 @@ fbq('track', 'PageView');
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "wme11alqzr");
 </script>
-<script>
-  (async function verifyPurchase() {
-    const params = new URLSearchParams(window.location.search);
-    const paymentIntent = params.get('payment_intent');
-    const loading = document.getElementById('loading-state');
-    const success = document.getElementById('success-state');
-    const fallback = document.getElementById('fallback-state');
-    function showFallback() {
-      loading.classList.add('hidden');
-      success.classList.add('hidden');
-      fallback.classList.remove('hidden');
-    }
-    if (!paymentIntent) { showFallback(); return; }
-    try {
-      const response = await fetch('/.netlify/functions/download-pitch-edit?mode=verify&payment_intent=' + encodeURIComponent(paymentIntent));
-      const data = await response.json();
-      if (!response.ok || !data.valid) { showFallback(); return; }
-      document.getElementById('download-btn').href = '/.netlify/functions/download-pitch-edit?payment_intent=' + encodeURIComponent(paymentIntent);
-      if (data.name) document.getElementById('success-copy').textContent = 'Thank you, ' + data.name + '. Your 30-page UAE UGC pitch guide is ready to download.';
-      if (data.email) document.querySelector('#success-state .note:last-child').textContent = 'A Stripe receipt has been sent to ' + data.email + '. If the download does not start, use the button again or message Jess on WhatsApp.';
-      loading.classList.add('hidden');
-      fallback.classList.add('hidden');
-      success.classList.remove('hidden');
-      gtag('event', 'purchase', { currency: 'AED', value: 135, items: [{ item_name: 'The Pitch Edit' }] });
-    } catch (err) { showFallback(); }
-  })();
-</script>
 
 </head>
 <body>
@@ -304,5 +277,39 @@ fbq('track', 'PageView');
     <div class="legal-footer-copy">© 2026 JH Marketing Services FZE. All rights reserved.</div>
   </div>
 </footer>
+<script>
+  function initPitchEditSuccess() {
+    (async function verifyPurchase() {
+      const params = new URLSearchParams(window.location.search);
+      const paymentIntent = params.get('payment_intent');
+      const loading = document.getElementById('loading-state');
+      const success = document.getElementById('success-state');
+      const fallback = document.getElementById('fallback-state');
+      function showFallback() {
+        loading.classList.add('hidden');
+        success.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      }
+      if (!paymentIntent) { showFallback(); return; }
+      try {
+        const response = await fetch('/.netlify/functions/download-pitch-edit?mode=verify&payment_intent=' + encodeURIComponent(paymentIntent));
+        const data = await response.json();
+        if (!response.ok || !data.valid) { showFallback(); return; }
+        document.getElementById('download-btn').href = '/.netlify/functions/download-pitch-edit?payment_intent=' + encodeURIComponent(paymentIntent);
+        if (data.name) document.getElementById('success-copy').textContent = 'Thank you, ' + data.name + '. Your 30-page UAE UGC pitch guide is ready to download.';
+        if (data.email) document.querySelector('#success-state .note:last-child').textContent = 'A Stripe receipt has been sent to ' + data.email + '. If the download does not start, use the button again or message Jess on WhatsApp.';
+        loading.classList.add('hidden');
+        fallback.classList.add('hidden');
+        success.classList.remove('hidden');
+        gtag('event', 'purchase', { currency: 'AED', value: 135, items: [{ item_name: 'The Pitch Edit' }] });
+      } catch (err) { showFallback(); }
+    })();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPitchEditSuccess);
+  } else {
+    initPitchEditSuccess();
+  }
+</script>
 </body>
 </html>
