@@ -3,6 +3,11 @@
 const fs = require('fs');
 const path = require('path');
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const {
+  ensureCreditCode,
+  isStandalonePitchEdit,
+  publicCreditPayload,
+} = require('./lib/pitch-edit-credit');
 
 const PDF_NAME = 'The-Pitch-Edit-UGC-Guide.pdf';
 
@@ -83,11 +88,22 @@ exports.handler = async (event) => {
   const paymentIntent = result.paymentIntent;
 
   if (mode === 'verify') {
-    return json(200, {
+    const payload = {
       valid: true,
       name: paymentIntent.metadata.customer_name || '',
       email: paymentIntent.receipt_email || '',
-    });
+    };
+
+    if (isStandalonePitchEdit(paymentIntent)) {
+      try {
+        const creditCode = await ensureCreditCode(stripe, paymentIntent);
+        Object.assign(payload, publicCreditPayload(paymentIntent, creditCode));
+      } catch (err) {
+        console.error('Unable to issue Pitch Edit credit code', err);
+      }
+    }
+
+    return json(200, payload);
   }
 
   const pdfPath = resolvePdfPath();

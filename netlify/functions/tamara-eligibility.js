@@ -30,8 +30,10 @@ exports.handler = async (event) => {
   const email = String(body.email || '').trim();
 
   // Blueprint defaults to 5499. Starter Sprint sends amount: 497.
+  // Pitch Edit credit reduces the Blueprint pay-in-full total to 5364.
   const requestedAmount = Number(body.amount || 5499);
-  const amount = requestedAmount === 497 ? 497 : 5499;
+  const allowedAmounts = new Set([497, 5364, 5499, 5634]);
+  const amount = allowedAmounts.has(requestedAmount) ? requestedAmount : 5499;
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 200);

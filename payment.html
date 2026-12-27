@@ -137,6 +137,63 @@
     color: var(--bronze);
   }
   .plans { display: grid; gap: 12px; }
+  .primary-plans { gap: 14px; }
+  .plan-card.primary-plan {
+    border-color: #d9cbb8;
+    padding: 18px 16px;
+  }
+  .plan-card.tamara-plan .plan-price { font-size: 1.35rem; }
+  .instalments-secondary {
+    margin-top: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #f7f3ee;
+    padding: 4px 14px 8px;
+  }
+  .instalments-secondary summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mute);
+    padding: 12px 2px;
+  }
+  .instalments-secondary summary::-webkit-details-marker { display: none; }
+  .instalments-secondary summary:after {
+    content: "Show";
+    float: right;
+    font-weight: 600;
+    color: var(--bronze);
+  }
+  .instalments-secondary[open] summary:after { content: "Hide"; }
+  .instalments-secondary .plans { padding-bottom: 8px; }
+  .instalments-secondary .plan-card {
+    background: #fff;
+    padding: 14px;
+  }
+  .credit-box { margin-top: 16px; }
+  .credit-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .credit-apply {
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--espresso);
+    background: #fff;
+    color: var(--espresso);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .credit-status { font-size: 13px; margin-top: 8px; color: var(--mute); }
+  .credit-status.ok { color: #2f6b4f; }
+  .credit-status.err { color: var(--danger); }
+  .addon-card.is-disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
   .plan-card, .addon-card {
     width: 100%;
     display: grid;
@@ -412,7 +469,7 @@ fbq('track', 'PageView');
   <div class="intro">
     <p class="kicker">January 2027 intake</p>
     <h1>Enrol in the Blueprint.</h1>
-    <p>Choose how you pay. Every option includes the training, private kickoff, weekly coaching, feedback and The Dubai Brand Briefs Board.</p>
+    <p>Choose how you pay. Every option includes the training, a private 30-minute kickoff, 12 months of direct support, weekly coaching, feedback and The Dubai Brand Briefs Board.</p>
   </div>
 
   <div class="checkout-grid">
@@ -424,14 +481,14 @@ fbq('track', 'PageView');
             <h2 id="plan-heading">Choose your plan</h2>
           </div>
         </div>
-        <div class="plans" id="plans">
-          <button class="plan-card" data-plan="full" type="button" aria-pressed="false">
+        <div class="plans primary-plans" id="plans">
+          <button class="plan-card primary-plan" data-plan="full" data-method="card" type="button" aria-pressed="false">
             <span class="plan-radio" aria-hidden="true"></span>
             <span class="plan-card-top">
               <span>
                 <span class="plan-meta"><span class="micro">Save AED 501</span></span>
                 <h3>Pay in Full</h3>
-                <p class="plan-note">One payment today by card or Apple Pay, or split it with Tamara.</p>
+                <p class="plan-note">One payment today by card or Apple Pay.</p>
               </span>
               <span>
                 <span class="plan-price">AED 5,499</span>
@@ -439,38 +496,70 @@ fbq('track', 'PageView');
               </span>
             </span>
           </button>
-          <button class="plan-card" data-plan="plan3x" type="button" aria-pressed="false">
+          <button class="plan-card primary-plan tamara-plan" data-plan="full" data-method="tamara" type="button" aria-pressed="false">
             <span class="plan-radio" aria-hidden="true"></span>
             <span class="plan-card-top">
               <span>
-                <span class="plan-meta"><span class="micro">Most popular</span></span>
-                <h3>Split in 3</h3>
-                <p class="plan-note">3 monthly payments of AED 2,000. AED 6,000 total.</p>
+                <span class="plan-meta"><span class="micro">Split with Tamara</span></span>
+                <h3>Tamara</h3>
+                <p class="plan-note">Pay later with Tamara where eligible. Same AED 5,499 pay-in-full total.</p>
               </span>
               <span>
-                <span class="plan-price">AED 2,000</span>
-                <span class="plan-note">x 3</span>
-              </span>
-            </span>
-          </button>
-          <button class="plan-card" data-plan="plan6x" type="button" aria-pressed="false">
-            <span class="plan-radio" aria-hidden="true"></span>
-            <span class="plan-card-top">
-              <span>
-                <span class="plan-meta"><span class="micro">Lowest monthly</span></span>
-                <h3>Split in 6</h3>
-                <p class="plan-note">6 monthly payments of AED 1,000. AED 6,000 total.</p>
-              </span>
-              <span>
-                <span class="plan-price">AED 1,000</span>
-                <span class="plan-note">x 6</span>
+                <span class="plan-price">AED 5,499</span>
+                <img alt="Tamara" src="tamaralogo.webp" style="height:20px;width:auto;margin-top:8px;margin-left:auto"/>
               </span>
             </span>
           </button>
         </div>
+        <details class="instalments-secondary" id="instalments-secondary">
+          <summary>Prefer monthly instalments? Split in 3 or Split in 6</summary>
+          <div class="plans">
+            <button class="plan-card" data-plan="plan3x" data-method="card" type="button" aria-pressed="false">
+              <span class="plan-radio" aria-hidden="true"></span>
+              <span class="plan-card-top">
+                <span>
+                  <h3>Split in 3</h3>
+                  <p class="plan-note">3 monthly payments of AED 2,000. AED 6,000 total.</p>
+                </span>
+                <span>
+                  <span class="plan-price">AED 2,000</span>
+                  <span class="plan-note">x 3</span>
+                </span>
+              </span>
+            </button>
+            <button class="plan-card" data-plan="plan6x" data-method="card" type="button" aria-pressed="false">
+              <span class="plan-radio" aria-hidden="true"></span>
+              <span class="plan-card-top">
+                <span>
+                  <h3>Split in 6</h3>
+                  <p class="plan-note">6 monthly payments of AED 1,000. AED 6,000 total.</p>
+                </span>
+                <span>
+                  <span class="plan-price">AED 1,000</span>
+                  <span class="plan-note">x 6</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </details>
       </section>
 
-      <section class="surface" style="margin-top:16px;" aria-labelledby="addon-heading">
+      <section class="surface credit-box" aria-labelledby="credit-heading">
+        <div class="step-head">
+          <div>
+            <p class="step-num">Optional</p>
+            <h2 id="credit-heading">Have a Pitch Edit credit code?</h2>
+          </div>
+        </div>
+        <p class="plan-note" style="margin-bottom:12px;">If you bought The Pitch Edit in the last 14 days, enter your personal code to take AED 135 off the Blueprint.</p>
+        <div class="credit-row">
+          <input id="credit-code" type="text" placeholder="PE135-XXXX-XXXX" autocomplete="off" spellcheck="false"/>
+          <button class="credit-apply" id="credit-apply-btn" type="button">Apply</button>
+        </div>
+        <p class="credit-status" id="credit-status" hidden></p>
+      </section>
+
+      <section class="surface" style="margin-top:16px;" aria-labelledby="addon-heading" id="addon-section">
         <div class="step-head">
           <div>
             <p class="step-num">Optional</p>
@@ -555,6 +644,7 @@ fbq('track', 'PageView');
         <p class="plan-note" id="order-summary" style="margin:10px 0 8px;">Choose a payment option</p>
         <div class="summary-row"><span>The Dubai Social Media Blueprint</span><strong id="summary-plan-price">AED 5,499</strong></div>
         <div class="summary-row" id="summary-addon-row" hidden><span>The Pitch Edit, instant PDF</span><strong>AED 135</strong></div>
+        <div class="summary-row" id="summary-credit-row" hidden><span>Pitch Edit upgrade credit</span><strong>- AED 135</strong></div>
         <div class="summary-row" id="summary-future-row" hidden><span id="summary-future-label">Future instalments</span><strong id="summary-future-value"></strong></div>
         <div class="summary-total"><span>Due today</span><span class="order-price" id="summary-today">AED 5,499</span></div>
         <p class="plan-note" id="summary-unlock" hidden style="margin-top:10px;">The Pitch Edit PDF unlocks immediately after checkout.</p>
@@ -563,7 +653,8 @@ fbq('track', 'PageView');
       <section class="surface" aria-labelledby="includes-heading">
         <h2 id="includes-heading">What's included</h2>
         <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Lifetime core training across 7 monetisation routes</span></div>
-        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Private 1-hour kickoff call</span></div>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Private 30-minute kickoff call</span></div>
+        <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>12 months of direct support</span></div>
         <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Weekly live coaching</span></div>
         <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Direct feedback</span></div>
         <div class="include-item"><span class="include-mark" aria-hidden="true"></span><span>Contracts and templates</span></div>
@@ -643,17 +734,23 @@ fbq('track', 'PageView');
     plan6x: '/.netlify/functions/create-monthly-6x1000'
   };
   let selectedPlan = null;
+  let selectedMethod = 'card';
   let includePitchEdit = false;
+  let appliedCredit = null;
+  let pitchEditPaymentIntent = '';
   let elements, stripe, stripeReady, paymentElementMounted = false;
 
   function $(id) { return document.getElementById(id); }
   function pitchOn() {
+    if (appliedCredit) return false;
     const box = $('pitch-edit-addon');
     return !!(box && box.checked);
   }
+  function creditOn() { return !!(appliedCredit && appliedCredit.code); }
   function todayAmount(planKey) {
     const base = PLANS[planKey].today;
-    return pitchOn() ? base + 135 : base;
+    const withAddon = pitchOn() ? base + 135 : base;
+    return creditOn() ? withAddon - 135 : withAddon;
   }
   function formatAed(n) { return n.toLocaleString('en-GB'); }
   function currentButtonLabel() {
@@ -664,22 +761,51 @@ fbq('track', 'PageView');
   }
   function currentDisclosure() {
     const meta = PLANS[selectedPlan];
+    if (creditOn()) {
+      if (selectedPlan === 'full') return 'Pay <strong>AED 5,364</strong> today: AED 5,499 for The Dubai Social Media Blueprint, minus your AED 135 Pitch Edit credit.';
+      if (selectedPlan === 'plan3x') return 'First payment of <strong>AED 1,865</strong> today, after your AED 135 Pitch Edit credit. Two further payments of AED 2,000 will automatically charge on the same date each month.';
+      return 'First payment of <strong>AED 865</strong> today, after your AED 135 Pitch Edit credit. Five further payments of AED 1,000 will automatically charge on the same date each month.';
+    }
     if (!pitchOn()) return meta.disclosure;
     if (selectedPlan === 'full') return 'Pay <strong>AED 5,634</strong> today: AED 5,499 for The Dubai Social Media Blueprint, plus AED 135 for The Pitch Edit.';
     if (selectedPlan === 'plan3x') return 'First payment of <strong>AED 2,135</strong> today, including The Pitch Edit. Two further payments of AED 2,000 will automatically charge on the same date each month.';
     return 'First payment of <strong>AED 1,135</strong> today, including The Pitch Edit. Five further payments of AED 1,000 will automatically charge on the same date each month.';
   }
+  function checkoutPayload(extra) {
+    const payload = Object.assign({
+      name: $('full-name').value.trim(),
+      email: $('email').value.trim(),
+      includePitchEdit: pitchOn()
+    }, extra || {});
+    if (creditOn()) {
+      payload.creditCode = appliedCredit.code;
+      if (pitchEditPaymentIntent) payload.pitchEditPaymentIntent = pitchEditPaymentIntent;
+    }
+    return payload;
+  }
+  function setCreditStatus(message, kind) {
+    const status = $('credit-status');
+    if (!status) return;
+    status.hidden = !message;
+    status.textContent = message || '';
+    status.className = 'credit-status' + (kind ? ' ' + kind : '');
+  }
   function refreshCheckoutCopy() {
     includePitchEdit = pitchOn();
     const addonCard = $('addon-card');
+    const addonBox = $('pitch-edit-addon');
+    const addonSection = $('addon-section');
+    if (addonBox && creditOn()) addonBox.checked = false;
     if (addonCard) {
       addonCard.classList.toggle('selected', includePitchEdit);
+      addonCard.classList.toggle('is-disabled', creditOn());
       addonCard.setAttribute('aria-checked', includePitchEdit ? 'true' : 'false');
     }
+    if (addonSection) addonSection.hidden = false;
     const summary = $('order-summary');
     if (summary) {
       summary.textContent = selectedPlan
-        ? PLANS[selectedPlan].label + (includePitchEdit ? ' + The Pitch Edit' : '') + ' · AED ' + formatAed(todayAmount(selectedPlan)) + ' today'
+        ? PLANS[selectedPlan].label + (selectedMethod === 'tamara' && selectedPlan === 'full' ? ' with Tamara' : '') + (includePitchEdit ? ' + The Pitch Edit' : '') + (creditOn() ? ' with Pitch Edit credit' : '') + ' · AED ' + formatAed(todayAmount(selectedPlan)) + ' today'
         : 'Choose a payment option';
     }
     const planPrice = $('summary-plan-price');
@@ -688,6 +814,8 @@ fbq('track', 'PageView');
     if (todayEl) todayEl.textContent = selectedPlan ? 'AED ' + formatAed(todayAmount(selectedPlan)) : 'Select a plan';
     const addonRow = $('summary-addon-row');
     if (addonRow) addonRow.hidden = !includePitchEdit;
+    const creditRow = $('summary-credit-row');
+    if (creditRow) creditRow.hidden = !creditOn();
     const unlock = $('summary-unlock');
     if (unlock) unlock.hidden = !includePitchEdit;
     const futureRow = $('summary-future-row');
@@ -725,7 +853,9 @@ fbq('track', 'PageView');
 
   function selectPlan(planKey, opts) {
     opts = opts || {};
-    const card = document.querySelector('.plan-card[data-plan="' + planKey + '"]');
+    const method = opts.method || 'card';
+    const card = document.querySelector('.plan-card[data-plan="' + planKey + '"][data-method="' + method + '"]')
+      || document.querySelector('.plan-card[data-plan="' + planKey + '"]');
     if (!card) return;
     document.querySelectorAll('.plan-card').forEach(c => {
       c.classList.remove('selected');
@@ -734,6 +864,11 @@ fbq('track', 'PageView');
     card.classList.add('selected');
     card.setAttribute('aria-pressed', 'true');
     selectedPlan = planKey;
+    selectedMethod = method;
+    if (planKey === 'plan3x' || planKey === 'plan6x') {
+      const fold = $('instalments-secondary');
+      if (fold) fold.open = true;
+    }
     refreshCheckoutCopy();
     const details = $('details-panel');
     const payment = $('payment-panel');
@@ -768,7 +903,7 @@ fbq('track', 'PageView');
     const response = await fetch(ENDPOINTS[selectedPlan], {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, includePitchEdit: pitchOn() })
+      body: JSON.stringify(checkoutPayload())
     });
     const data = await response.json();
     if (!response.ok || data.error || !data.clientSecret) throw new Error(data.error || 'Unable to load checkout. Please refresh or message Jess on WhatsApp.');
@@ -804,8 +939,45 @@ fbq('track', 'PageView');
     refreshCheckoutCopy();
 
     document.querySelectorAll('.plan-card').forEach(card => {
-      card.addEventListener('click', () => selectPlan(card.dataset.plan));
+      card.addEventListener('click', () => selectPlan(card.dataset.plan, { method: card.dataset.method || 'card' }));
     });
+
+    const creditBtn = $('credit-apply-btn');
+    const creditInput = $('credit-code');
+    async function applyCreditCode() {
+      const code = creditInput ? creditInput.value.trim() : '';
+      if (!code) { setCreditStatus('Please enter your Pitch Edit credit code.', 'err'); return; }
+      setCreditStatus('Checking your credit code...', '');
+      try {
+        const response = await fetch('/.netlify/functions/validate-pitch-edit-credit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, paymentIntent: pitchEditPaymentIntent || undefined, includePitchEdit: pitchOn() })
+        });
+        const data = await response.json();
+        if (!response.ok || !data.valid) throw new Error(data.error || 'That credit code could not be verified.');
+        appliedCredit = { code: data.code, creditAed: data.creditAed, expiresAt: data.expiresAt };
+        if (creditInput) creditInput.value = data.code;
+        setCreditStatus('AED 135 Pitch Edit credit applied. Your total has been updated.', 'ok');
+        refreshCheckoutCopy();
+        paymentElementMounted = false;
+        const payment = $('payment-panel');
+        if (payment) payment.classList.remove('active');
+      } catch (err) {
+        appliedCredit = null;
+        setCreditStatus(err.message || 'That credit code could not be verified.', 'err');
+        refreshCheckoutCopy();
+      }
+    }
+    if (creditBtn) creditBtn.addEventListener('click', applyCreditCode);
+    if (creditInput) {
+      creditInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          applyCreditCode();
+        }
+      });
+    }
 
     const addonBox = $('pitch-edit-addon');
     if (addonBox) {
@@ -835,7 +1007,11 @@ fbq('track', 'PageView');
       const params = new URLSearchParams(window.location.search);
       let plan = params.get('plan');
       if (plan && PLAN_ALIASES[plan]) plan = PLAN_ALIASES[plan];
-      if (plan && PLANS[plan]) setTimeout(() => selectPlan(plan, { scroll: true, source: 'url_param' }), 300);
+      const method = params.get('method') === 'tamara' ? 'tamara' : 'card';
+      if (params.get('pitch_edit_pi')) pitchEditPaymentIntent = params.get('pitch_edit_pi');
+      if (params.get('credit') && creditInput) creditInput.value = params.get('credit');
+      if (plan && PLANS[plan]) setTimeout(() => selectPlan(plan, { scroll: true, source: 'url_param', method: plan === 'full' ? method : 'card' }), 300);
+      if (params.get('credit')) setTimeout(() => applyCreditCode(), 450);
     })();
 
     const continueBtn = $('details-continue-btn');
@@ -851,6 +1027,20 @@ fbq('track', 'PageView');
         if (selectedPlan === 'full') {
           $('full-payment-method-panel').classList.add('active');
           $('payment-panel').classList.remove('active');
+          if (selectedMethod === 'tamara') {
+            $('method-card').classList.remove('selected');
+            $('method-tamara').classList.add('selected');
+            $('tamara-details').style.display = 'block';
+            const detailsPhone = $('details-phone');
+            const tamaraPhone = $('phone');
+            if (detailsPhone && tamaraPhone && !tamaraPhone.value.trim() && detailsPhone.value.trim()) {
+              tamaraPhone.value = detailsPhone.value.trim();
+            }
+          } else {
+            $('method-card').classList.add('selected');
+            $('method-tamara').classList.remove('selected');
+            $('tamara-details').style.display = 'none';
+          }
           $('full-payment-method-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
@@ -902,9 +1092,9 @@ fbq('track', 'PageView');
           if (!$('tamara-terms-checkbox').checked) throw new Error('Please agree to the Terms & Conditions before proceeding.');
           methodMsg.style.display = 'none'; btn.disabled = true; btn.textContent = 'Loading...';
           const normalisedPhone = phone.replace(/[^0-9]/g, '');
-          const eligibility = await fetch('/.netlify/functions/tamara-eligibility', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, phone: normalisedPhone }) }).then(async (response) => ({ ok: response.ok, data: await response.json() }));
+          const eligibility = await fetch('/.netlify/functions/tamara-eligibility', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, phone: normalisedPhone, amount: todayAmount('full') }) }).then(async (response) => ({ ok: response.ok, data: await response.json() }));
           if (eligibility.ok && eligibility.data.eligible === false) throw new Error('Tamara is not available for this checkout at the moment. Please pay by card or message Jess for support.');
-          const checkout = await fetch('/.netlify/functions/tamara-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, phone: normalisedPhone, includePitchEdit: pitchOn() }) }).then(async (response) => ({ ok: response.ok, data: await response.json() }));
+          const checkout = await fetch('/.netlify/functions/tamara-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(checkoutPayload({ phone: normalisedPhone })) }).then(async (response) => ({ ok: response.ok, data: await response.json() }));
           if (!checkout.ok || !checkout.data.checkoutUrl) throw new Error(checkout.data.error || 'Unable to start Tamara checkout.');
           window.location.assign(checkout.data.checkoutUrl);
         } catch (err) {

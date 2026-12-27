@@ -2,6 +2,7 @@
 // Called by payment.html (plan "full"). Uses the STRIPE_SECRET_KEY env variable.
 // automatic_payment_methods lets Apple Pay and Google Pay show on supported devices.
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY, { apiVersion: '2024-06-20' });
+const { resolvePitchEditCredit, creditMetadata, CREDIT_FILS } = require('./lib/pitch-edit-credit');
 
 // Pay-in-full price, used for reporting in Stripe
 const LOOKUP_KEY = 'blueprint-full-5499';
@@ -29,18 +30,31 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
 
   try {
-    const { name, email, includePitchEdit } = JSON.parse(event.body || '{}');
+    const { name, email, includePitchEdit, creditCode, pitchEditPaymentIntent } = JSON.parse(event.body || '{}');
     if (!name || !email) return json(400, { error: 'Please enter your name and email address.' });
 
     const existing = await stripe.customers.list({ email, limit: 1 });
     const customer = existing.data[0] || await stripe.customers.create({ name, email });
 
     const price = await getPrice();
-    const addPitchEdit = includePitchEdit === true;
-    const amount = addPitchEdit ? 563400 : 549900; // AED 5,634.00 or AED 5,499.00
-    const description = addPitchEdit
-      ? 'The Dubai SMM Blueprint, pay in full (AED 5,499) + The Pitch Edit (AED 135)'
-      : 'The Dubai SMM Blueprint, pay in full (AED 5,499)';
+    let credit = null;
+    if (creditCode) {
+      const resolved = await resolvePitchEditCredit(stripe, {
+        code: creditCode,
+        paymentIntentId: pitchEditPaymentIntent,
+        includePitchEdit: includePitchEdit === true,
+      });
+      if (!resolved.ok) return json(resolved.statusCode, { error: resolved.error });
+      credit = resolved;
+    }
+
+    const addPitchEdit = !credit && includePitchEdit === true;
+    const amount = (addPitchEdit ? 563400 : 549900) - (credit ? CREDIT_FILS : 0);
+    const description = credit
+      ? 'The Dubai SMM Blueprint, pay in full (AED 5,499) with Pitch Edit credit (AED 135)'
+      : addPitchEdit
+        ? 'The Dubai SMM Blueprint, pay in full (AED 5,499) + The Pitch Edit (AED 135)'
+        : 'The Dubai SMM Blueprint, pay in full (AED 5,499)';
 
     const paymentIntent = await stripe.paymentIntents.create({
       amount,
@@ -49,7 +63,7 @@ exports.handler = async (event) => {
       receipt_email: email,
       description,
       automatic_payment_methods: { enabled: true },
-      metadata: {
+      metadata: Object.assign({
         product: 'dubai-smm-blueprint',
         product_id: price.product,
         price_id: price.id,
@@ -57,7 +71,7 @@ exports.handler = async (event) => {
         offer: 'oct26-5499',
         customer_name: name,
         pitch_edit_addon: addPitchEdit ? 'true' : 'false',
-      },
+      }, creditMetadata(credit)),
     });
 
     return json(200, { clientSecret: paymentIntent.client_secret });
