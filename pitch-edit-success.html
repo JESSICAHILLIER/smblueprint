@@ -10,13 +10,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
-    --paper: #FFFFFF;
+    --paper: #FAF8F5;
     --white: #FFFFFF;
-    --ink: #111111;
-    --stone: #F6F4F0;
-    --mute: #5C5852;
-    --rule: rgba(17, 17, 17, 0.12);
-    --rule-strong: rgba(17, 17, 17, 0.28);
+    --ink: #1C1917;
+    --stone: #F5EFE6;
+    --mute: #57534E;
+    --rule: #E8E2D9;
+    --rule-strong: rgba(28, 25, 23, 0.28);
+    --bronze: #9A7B56;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -180,6 +181,54 @@
   .details { display: grid; gap: 10px; margin: 16px 0; }
   .detail { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
   .notice { background: var(--stone); padding: 14px; margin-top: 12px; }
+  .credit-panel {
+    margin-top: 36px;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 24px 22px;
+    box-shadow: 0 10px 30px rgba(28, 25, 23, 0.05);
+  }
+  .credit-panel h2 { font-size: clamp(1.45rem, 4vw, 2rem); line-height: 1.15; }
+  .credit-panel p { margin-top: 12px; }
+  .credit-code-box {
+    margin-top: 18px;
+    background: var(--stone);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .credit-code-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bronze);
+  }
+  .credit-code-value {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .credit-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 13px 18px;
+    min-height: 46px;
+    background: transparent;
+    cursor: pointer;
+  }
   .hidden { display: none !important; }
   .loading-wrap { text-align: center; padding: 24px 0; color: var(--mute); }
   #details-message, #payment-message, #full-payment-method-message, #payment-method-message { color: #b42318; font-size: 13px; margin-bottom: 12px; display: none; }
@@ -250,9 +299,26 @@ fbq('track', 'PageView');
     <p class="mute" style="margin:16px 0 24px;">This page needs a successful Pitch Edit payment. If you have already paid, return to checkout or message Jess and she will help.</p>
     <a class="btn" href="/pitch-edit">Back to The Pitch Edit</a>
   </div>
-  <section style="margin-top:48px;padding-top:28px;border-top:1px solid var(--rule);">
+  <section class="credit-panel hidden" id="credit-section">
+    <p class="kicker">14-day Blueprint Upgrade Credit</p>
+    <h2>Your AED 135 already counts towards the Blueprint.</h2>
+    <p class="mute">You have bought The Pitch Edit. If you upgrade to The Dubai Social Media Blueprint within 14 days, that AED 135 is credited against your enrolment. You do not pay for the guide twice.</p>
+    <p class="mute">Use your personal credit code at checkout, or continue with the upgrade link below. The code is checked on our server before any discount is applied.</p>
+    <div class="credit-code-box" id="credit-active">
+      <span class="credit-code-label">Your personal credit code</span>
+      <strong class="credit-code-value" id="credit-code-value"></strong>
+      <p class="note" id="credit-expiry" style="margin-top:8px;"></p>
+    </div>
+    <p class="mute hidden" id="credit-expired">The 14-day upgrade window for this purchase has ended. You can still join the Blueprint at the usual checkout price.</p>
+    <div class="credit-actions">
+      <a class="btn" id="upgrade-link" href="/payment">Upgrade to the Blueprint</a>
+      <button class="btn-ghost" id="copy-credit-btn" type="button">Copy credit code</button>
+      <a class="btn-ghost" href="/smblueprint">Explore the Blueprint</a>
+    </div>
+  </section>
+  <section style="margin-top:48px;padding-top:28px;border-top:1px solid var(--rule);" id="blueprint-fallback-cta">
     <h2>Ready for the full Blueprint?</h2>
-    <p class="mute" style="margin:12px 0 20px;max-width:42ch;">The Dubai Social Media Blueprint includes UGC and SMM training, a private kickoff, weekly coaching and The Dubai Brand Briefs Board.</p>
+    <p class="mute" style="margin:12px 0 20px;max-width:42ch;">The Dubai Social Media Blueprint includes UGC and SMM training, a private 30-minute kickoff, 12 months of direct support, weekly coaching and The Dubai Brand Briefs Board.</p>
     <a class="btn" href="/smblueprint">Explore the Blueprint</a>
   </section>
 </main>
@@ -298,6 +364,40 @@ fbq('track', 'PageView');
         document.getElementById('download-btn').href = '/.netlify/functions/download-pitch-edit?payment_intent=' + encodeURIComponent(paymentIntent);
         if (data.name) document.getElementById('success-copy').textContent = 'Thank you, ' + data.name + '. Your 30-page UAE UGC pitch guide is ready to download.';
         if (data.email) document.querySelector('#success-state .note:last-child').textContent = 'A Stripe receipt has been sent to ' + data.email + '. If the download does not start, use the button again or message Jess on WhatsApp.';
+        const creditSection = document.getElementById('credit-section');
+        const fallbackCta = document.getElementById('blueprint-fallback-cta');
+        if (data.creditCode && creditSection) {
+          creditSection.classList.remove('hidden');
+          if (fallbackCta) fallbackCta.classList.add('hidden');
+          document.getElementById('credit-code-value').textContent = data.creditCode;
+          const expiry = document.getElementById('credit-expiry');
+          const expired = document.getElementById('credit-expired');
+          const active = document.getElementById('credit-active');
+          const upgrade = document.getElementById('upgrade-link');
+          const copyBtn = document.getElementById('copy-credit-btn');
+          if (data.withinWindow === false) {
+            if (active) active.classList.add('hidden');
+            if (expired) expired.classList.remove('hidden');
+            if (upgrade) upgrade.href = '/payment';
+            if (copyBtn) copyBtn.classList.add('hidden');
+          } else {
+            if (data.expiresAt && expiry) {
+              const until = new Date(data.expiresAt);
+              expiry.textContent = 'Valid until ' + until.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
+            }
+            if (upgrade && data.upgradeUrl) upgrade.href = data.upgradeUrl;
+            if (copyBtn) {
+              copyBtn.addEventListener('click', async function () {
+                try {
+                  await navigator.clipboard.writeText(data.creditCode);
+                  copyBtn.textContent = 'Code copied';
+                } catch (_) {
+                  copyBtn.textContent = data.creditCode;
+                }
+              });
+            }
+          }
+        }
         loading.classList.add('hidden');
         fallback.classList.add('hidden');
         success.classList.remove('hidden');

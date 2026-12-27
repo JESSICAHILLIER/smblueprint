@@ -2,6 +2,7 @@
 // AED 135, one-time payment. Called by pitch-edit.html
 // Uses the same STRIPE_SECRET_KEY environment variable as the Blueprint functions.
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const { generateCreditCode } = require('./lib/pitch-edit-credit');
 
 const AMOUNT = 13500; // AED 135.00 (Stripe counts in fils)
 
@@ -54,6 +55,17 @@ exports.handler = async (event) => {
         product_id: price.product,
         price_id: price.id,
         customer_name: name,
+      },
+    });
+
+    const creditCode = generateCreditCode(paymentIntent.id);
+    await stripe.paymentIntents.update(paymentIntent.id, {
+      metadata: {
+        product: 'the-pitch-edit',
+        product_id: price.product,
+        price_id: price.id,
+        customer_name: name,
+        pitch_edit_credit_code: creditCode,
       },
     });
 

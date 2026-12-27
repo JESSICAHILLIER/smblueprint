@@ -1,3 +1,13 @@
+const {
+  resolvePitchEditCredit,
+  markTamaraCreditPending,
+  CREDIT_AED,
+} = require('./lib/pitch-edit-credit');
+
+function getStripe() {
+  return require('stripe')(process.env.STRIPE_SECRET_KEY);
+}
+
 const json = (statusCode, body) => ({
   statusCode,
   headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
@@ -40,9 +50,21 @@ exports.handler = async (event) => {
 
   const orderReference = `BLUEPRINT-${Date.now()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
   const baseUrl = process.env.SITE_URL || 'https://plumpmarketing.co.uk';
-  const includePitchEdit = body.includePitchEdit === true;
-  const amount = { amount: includePitchEdit ? 5634 : 5499, currency: 'AED' };
-  const blueprintAmount = { amount: 5499, currency: 'AED' };
+  let credit = null;
+  if (body.creditCode) {
+    const resolved = await resolvePitchEditCredit(getStripe(), {
+      code: body.creditCode,
+      paymentIntentId: body.pitchEditPaymentIntent,
+      includePitchEdit: body.includePitchEdit === true,
+    });
+    if (!resolved.ok) return json(resolved.statusCode, { error: resolved.error });
+    credit = resolved;
+  }
+
+  const includePitchEdit = !credit && body.includePitchEdit === true;
+  const payable = (includePitchEdit ? 5634 : 5499) - (credit ? CREDIT_AED : 0);
+  const amount = { amount: payable, currency: 'AED' };
+  const blueprintAmount = { amount: credit ? 5499 - CREDIT_AED : 5499, currency: 'AED' };
   const pitchEditAmount = { amount: 135, currency: 'AED' };
 
   const address = {
@@ -60,9 +82,11 @@ exports.handler = async (event) => {
     total_amount: amount,
     shipping_amount: { amount: 0, currency: 'AED' },
     tax_amount: { amount: 0, currency: 'AED' },
-    description: includePitchEdit
-      ? 'The Dubai SMM Blueprint online education programme + The Pitch Edit (AED 135)'
-      : 'The Dubai SMM Blueprint online education programme',
+    description: credit
+      ? 'The Dubai SMM Blueprint online education programme with Pitch Edit credit (AED 135)'
+      : includePitchEdit
+        ? 'The Dubai SMM Blueprint online education programme + The Pitch Edit (AED 135)'
+        : 'The Dubai SMM Blueprint online education programme',
     country_code: 'AE',
     payment_type: 'PAY_BY_INSTALMENTS',
     instalments: 0,
@@ -71,7 +95,7 @@ exports.handler = async (event) => {
         reference_id: 'DUBAI-SMM-BLUEPRINT',
         type: 'Digital',
         name: 'The Dubai Social Media Blueprint',
-        sku: 'BLUEPRINT-5499-AED',
+        sku: credit ? 'BLUEPRINT-5364-AED' : 'BLUEPRINT-5499-AED',
         quantity: 1,
         unit_price: blueprintAmount,
         total_amount: blueprintAmount,
@@ -121,6 +145,11 @@ exports.handler = async (event) => {
     if (!response.ok || !data.checkout_url) {
       console.error('Tamara checkout error', response.status, data);
       return json(502, { error: data.message || data.error || 'Tamara could not create this checkout.' });
+    }
+
+    if (credit && data.order_id) {
+      try { await markTamaraCreditPending(getStripe(), credit, data.order_id); }
+      catch (err) { console.error('Unable to record Tamara credit checkout', err); }
     }
 
     return json(200, { checkoutUrl: data.checkout_url, orderId: data.order_id });
