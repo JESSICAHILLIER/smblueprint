@@ -1,4 +1,4 @@
-// The Dubai SMM Blueprint, this week's offer: 6 monthly payments of AED 999 (AED 5,994 total).
+// The Dubai Social Media Blueprint, this week's offer: 6 monthly payments of AED 999 (AED 5,994 total).
 // First payment today, then monthly. The subscription cancels itself after the 6th payment.
 // Called by payment.html (plan "plan6x"). Uses the STRIPE_SECRET_KEY env variable.
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY, { apiVersion: '2024-06-20' });
@@ -31,7 +31,7 @@ exports.handler = async (event) => {
       payment_settings: { save_default_payment_method: 'on_subscription' },
       cancel_at: Math.floor(cancelAt.getTime() / 1000),
       proration_behavior: 'none',
-      description: 'The Dubai SMM Blueprint, 6 x AED 999 (October intake)',
+      description: 'The Dubai Social Media Blueprint, 6 x AED 999 (October intake)',
       metadata: { product: 'dubai-smm-blueprint', plan: 'plan6x', offer: 'oct26-5994', intake: '2026-10-09', customer_name: name },
       expand: ['latest_invoice.payment_intent'],
     });

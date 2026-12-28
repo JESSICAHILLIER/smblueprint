@@ -153,10 +153,10 @@ If the longer route feels like a fit, The Dubai Social Media Blueprint January 2
 
 The Blueprint includes:
 
-- Lifetime access to the core materials
+- 12 months of training and access to the core materials
 - 12 months of direct support
 - 1 private 30-minute kickoff call
-- Weekly coaching and The Dubai Brand Briefs Board
+- Weekly coaching and the weekly paid job board
 
 You can enrol at plumpmarketing.co.uk/payment:
 
@@ -203,7 +203,7 @@ A short reminder: your Pitch Edit purchase still counts towards The Dubai Social
 Your personal credit code: {{ contact.BLUEPRINT_CREDIT_CODE }}  
 Upgrade link: {{ contact.BLUEPRINT_CREDIT_URL }}
 
-The Blueprint is AED 5,499 pay in full, or Tamara where eligible, or 3 x AED 2,000, or 6 x AED 1,000. It includes 12 months of direct support, 1 private 30-minute kickoff call, and lifetime access to the core materials.
+The Blueprint is AED 5,499 pay in full, or Tamara where eligible, or 3 x AED 2,000, or 6 x AED 1,000. It includes 12 months of training and direct support, 1 private 30-minute kickoff call, and the weekly paid job board.
 
 If now is not the right time, keep using the guide. The credit simply ends after the 14-day window.
 

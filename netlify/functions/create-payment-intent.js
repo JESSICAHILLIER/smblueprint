@@ -29,7 +29,7 @@ exports.handler = async function(event, context) {
       currency: 'aed',
       customer: customer.id,
       setup_future_usage: 'off_session', // saves the card so the balance can be auto-charged later
-      description: 'The Dubai SMM Blueprint — Deposit (Summer Offer)',
+      description: 'The Dubai Social Media Blueprint — Deposit (Summer Offer)',
       automatic_payment_methods: { enabled: true },
       metadata: { cohort: 'august-2026', plan: 'secure_your_seat' },
     });

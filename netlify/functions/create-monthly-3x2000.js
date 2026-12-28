@@ -1,4 +1,4 @@
-// The Dubai SMM Blueprint: 3 monthly payments of AED 2,000 (AED 6,000 total).
+// The Dubai Social Media Blueprint: 3 monthly payments of AED 2,000 (AED 6,000 total).
 // First payment today, then the same date each month. The subscription ends on its own
 // after payment 3, so there is never an extra charge.
 // Called by payment.html (plan "plan3x"). Uses the STRIPE_SECRET_KEY env variable.
@@ -6,7 +6,7 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY, { apiVersion: '2
 const { resolvePitchEditCredit, creditMetadata, getCreditCoupon } = require('./lib/pitch-edit-credit');
 
 const LOOKUP_KEY = 'blueprint-3x2000-monthly';
-const PRICE_SETUP = { currency: 'aed', unit_amount: 200000, recurring: { interval: 'month' }, product_data: { name: 'The Dubai SMM Blueprint, 3 x AED 2,000' } };
+const PRICE_SETUP = { currency: 'aed', unit_amount: 200000, recurring: { interval: 'month' }, product_data: { name: 'The Dubai Social Media Blueprint, 3 x AED 2,000' } };
 
 // Finds this price in whichever Stripe account STRIPE_SECRET_KEY belongs to, using its
 // lookup key, and creates it there the first time it is needed. No account-specific IDs
@@ -88,10 +88,10 @@ exports.handler = async (event) => {
       cancel_at: cancelAt,
       proration_behavior: 'none',
       description: credit
-        ? 'The Dubai SMM Blueprint, 3 x AED 2,000 with Pitch Edit credit (AED 135)'
+        ? 'The Dubai Social Media Blueprint, 3 x AED 2,000 with Pitch Edit credit (AED 135)'
         : addPitchEdit
-          ? 'The Dubai SMM Blueprint, 3 x AED 2,000 + The Pitch Edit (AED 135)'
-          : 'The Dubai SMM Blueprint, 3 x AED 2,000',
+          ? 'The Dubai Social Media Blueprint, 3 x AED 2,000 + The Pitch Edit (AED 135)'
+          : 'The Dubai Social Media Blueprint, 3 x AED 2,000',
       metadata: Object.assign({
         product: 'dubai-smm-blueprint',
         plan: 'plan3x',
@@ -125,8 +125,8 @@ exports.handler = async (event) => {
           pitch_edit_addon: addPitchEdit ? 'true' : 'false',
         }, creditMetadata(credit)),
         description: credit
-          ? 'The Dubai SMM Blueprint, first of 3 x AED 2,000 with Pitch Edit credit (AED 135)'
-          : 'The Dubai SMM Blueprint, first of 3 x AED 2,000 + The Pitch Edit (AED 135)',
+          ? 'The Dubai Social Media Blueprint, first of 3 x AED 2,000 with Pitch Edit credit (AED 135)'
+          : 'The Dubai Social Media Blueprint, first of 3 x AED 2,000 + The Pitch Edit (AED 135)',
       });
       if (subscription.latest_invoice && subscription.latest_invoice.id) {
         await stripe.invoices.update(subscription.latest_invoice.id, {

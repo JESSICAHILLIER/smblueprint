@@ -1,4 +1,4 @@
-// The Dubai SMM Blueprint, this week's offer: AED 994 deposit today,
+// The Dubai Social Media Blueprint, this week's offer: AED 994 deposit today,
 // then the AED 5,000 balance auto-charges to the same card on Friday 9 October 2026 (intake).
 // Built as a Stripe subscription: AED 994 is charged now, the AED 5,000 charge is scheduled for
 // intake day, and the subscription ends exactly one month after intake (the end of the period the
@@ -41,7 +41,7 @@ exports.handler = async (event) => {
       payment_settings: { save_default_payment_method: 'on_subscription' },
       cancel_at: END_TS,                                  // ends 9 November, no further charges
       proration_behavior: 'none',
-      description: 'The Dubai SMM Blueprint, AED 994 deposit + AED 5,000 on 9 October',
+      description: 'The Dubai Social Media Blueprint, AED 994 deposit + AED 5,000 on 9 October',
       metadata: { product: 'dubai-smm-blueprint', plan: 'deposit', offer: 'oct26-5994', intake: '2026-10-09', customer_name: name },
       expand: ['latest_invoice.payment_intent'],
     });

@@ -1,10 +1,10 @@
-// Private checkout: Dubai SMM Blueprint, Business Package
+// Private checkout: Dubai Social Media Blueprint, Business Package
 // 3 monthly payments of AED 1,000, then the subscription ends on its own.
 // Page: /smmblueprint-work-payment
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY, { apiVersion: '2024-06-20' });
 
 const LOOKUP_KEY = 'blueprint-business-3x1000-monthly';
-const PRICE_SETUP = { currency: 'aed', unit_amount: 100000, recurring: { interval: 'month' }, product_data: { name: 'The Dubai SMM Blueprint, Business Package 3 x AED 1,000' } };
+const PRICE_SETUP = { currency: 'aed', unit_amount: 100000, recurring: { interval: 'month' }, product_data: { name: 'The Dubai Social Media Blueprint, Business Package 3 x AED 1,000' } };
 
 // Finds this price in whichever Stripe account STRIPE_SECRET_KEY belongs to, using its
 // lookup key, and creates it there the first time it is needed. No account-specific IDs
