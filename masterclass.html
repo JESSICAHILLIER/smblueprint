@@ -470,13 +470,38 @@ fbq('track', 'ViewContent', { content_name: 'January 17 2027 UGC and Social Medi
       const data = new FormData(form);
       const leadEventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
 
-      fetch("/", {
+      const payload = {
+        name: data.get('name') || '',
+        email: data.get('email') || '',
+        whatsapp: data.get('whatsapp') || '',
+        gender: data.get('gender') || '',
+        current_stage: data.get('current_stage') || '',
+        main_goal: data.get('main_goal') || '',
+        support_readiness: data.get('support_readiness') || '',
+        masterclass_date: data.get('masterclass_date') || '',
+        bot_field: data.get('bot-field') || ''
+      };
+
+      fetch("/.netlify/functions/masterclass-signup", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(data).toString()
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
       })
-      .then((response) => {
-        if (!response.ok) throw new Error('Netlify form submission failed');
+      .then(async (response) => {
+        if (response.ok) {
+          fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(data).toString()
+          }).catch(function(){});
+        } else {
+          const fallback = await fetch("/", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams(data).toString()
+          });
+          if (!fallback.ok) throw new Error('Masterclass registration failed');
+        }
 
         if (typeof fbq !== 'undefined') {
           fbq('track', 'Lead', {
