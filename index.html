@@ -216,13 +216,18 @@
     font-size: 13px;
     color: var(--mute);
   }
-  .hero-portrait { background: #1a1a1a; min-height: 340px; }
+  .hero-portrait {
+    background: #1a1a1a;
+    min-height: 0;
+    aspect-ratio: 1100 / 1374;
+    overflow: hidden;
+  }
   .hero-portrait img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 28%;
-    min-height: 340px;
+    object-position: 46% 42%;
+    min-height: 0;
   }
   .hero-notes {
     display: grid;
@@ -395,11 +400,12 @@
         "notes notes";
       min-height: calc(100vh - 62px);
     }
-    .hero-copy { grid-area: copy; padding: 28px 48px 8px 40px; justify-content: flex-start; }
+    .hero-copy { grid-area: copy; padding: 36px 48px 8px 40px; justify-content: flex-start; }
     .hero-actions { grid-area: actions; padding: 8px 48px 36px 40px; }
-    .hero-portrait { grid-area: portrait; }
+    .hero-portrait { grid-area: portrait; aspect-ratio: auto; min-height: 100%; }
     .hero-notes { grid-area: notes; }
-    .hero-portrait, .hero-portrait img { min-height: 100%; }
+    .hero-portrait, .hero-portrait img { min-height: 100%; height: 100%; }
+    .hero-portrait img { object-position: 48% 36%; }
     .hero-notes {
       grid-column: 1 / -1;
       grid-template-columns: repeat(3, 1fr);
@@ -434,15 +440,45 @@
   }
 
   @media (max-width: 899px) {
-    .hero-copy h1 { max-width: 14ch; font-size: clamp(2rem, 8.4vw, 2.7rem); }
+    .mast {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 12px 20px 10px;
+    }
+    .mast nav {
+      grid-column: auto;
+      margin-left: auto;
+      gap: 8px 14px;
+    }
+    .mast .btn-nav { display: none; }
+    .hero-copy h1 {
+      max-width: 14ch;
+      font-size: clamp(2rem, 8.4vw, 2.7rem);
+      line-height: 1.05;
+      overflow: visible;
+    }
     .hero-actions .btn { width: 100%; }
     .hero { display: flex; flex-direction: column; }
-    .hero-copy { order: 1; padding: 14px 20px 4px; }
+    .hero-copy { order: 1; padding: 22px 20px 10px; }
     .hero-portrait { order: 2; }
     .hero-actions { order: 3; }
     .hero-notes { order: 4; }
-    .hero-portrait, .hero-portrait img { min-height: 210px; height: 210px; }
-    .hero-portrait img { object-position: 50% 28%; }
+    .hero-portrait {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 4 / 5;
+    }
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      object-position: 44% 40%;
+    }
     .offer .btn, .offer .btn-ghost { width: 100%; }
     .mobile-sticky-cta {
       display: flex;
