@@ -1,4 +1,4 @@
-// The Dubai SMM Blueprint: Pay in Full, AED 5,499 today.
+// The Dubai Social Media Blueprint: Pay in Full, AED 5,499 today.
 // Called by payment.html (plan "full"). Uses the STRIPE_SECRET_KEY env variable.
 // automatic_payment_methods lets Apple Pay and Google Pay show on supported devices.
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY, { apiVersion: '2024-06-20' });
@@ -6,7 +6,7 @@ const { resolvePitchEditCredit, creditMetadata, CREDIT_FILS } = require('./lib/p
 
 // Pay-in-full price, used for reporting in Stripe
 const LOOKUP_KEY = 'blueprint-full-5499';
-const PRICE_SETUP = { currency: 'aed', unit_amount: 549900, product_data: { name: 'The Dubai SMM Blueprint, Pay in Full' } };
+const PRICE_SETUP = { currency: 'aed', unit_amount: 549900, product_data: { name: 'The Dubai Social Media Blueprint, Pay in Full' } };
 
 // Finds this price in whichever Stripe account STRIPE_SECRET_KEY belongs to, using its
 // lookup key, and creates it there the first time it is needed. No account-specific IDs
@@ -51,10 +51,10 @@ exports.handler = async (event) => {
     const addPitchEdit = !credit && includePitchEdit === true;
     const amount = (addPitchEdit ? 563400 : 549900) - (credit ? CREDIT_FILS : 0);
     const description = credit
-      ? 'The Dubai SMM Blueprint, pay in full (AED 5,499) with Pitch Edit credit (AED 135)'
+      ? 'The Dubai Social Media Blueprint, pay in full (AED 5,499) with Pitch Edit credit (AED 135)'
       : addPitchEdit
-        ? 'The Dubai SMM Blueprint, pay in full (AED 5,499) + The Pitch Edit (AED 135)'
-        : 'The Dubai SMM Blueprint, pay in full (AED 5,499)';
+        ? 'The Dubai Social Media Blueprint, pay in full (AED 5,499) + The Pitch Edit (AED 135)'
+        : 'The Dubai Social Media Blueprint, pay in full (AED 5,499)';
 
     const paymentIntent = await stripe.paymentIntents.create({
       amount,

@@ -26,7 +26,7 @@ exports.handler = async function(event, context) {
       amount: 549900, // AED 5,499 in fils
       currency: 'aed',
       customer: customer.id,
-      description: 'The Dubai SMM Blueprint — Pay in Full (Summer Offer)',
+      description: 'The Dubai Social Media Blueprint — Pay in Full (Summer Offer)',
       automatic_payment_methods: { enabled: true },
       metadata: { cohort: 'august-2026', plan: 'pay_in_full' },
     });

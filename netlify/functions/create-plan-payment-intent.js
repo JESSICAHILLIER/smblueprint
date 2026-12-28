@@ -5,7 +5,7 @@ exports.handler = async function(event, context) {
 
   const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
-  // Existing live price: "The Dubai SMM Blueprint — Payment Plan (3x monthly)", AED 2,000/month
+  // Existing live price: "The Dubai Social Media Blueprint — Payment Plan (3x monthly)", AED 2,000/month
   const PLAN_PRICE_ID = 'price_1U1Q5RIIOdwSigsK4kAXoK4x';
 
   let body = {};

@@ -86,7 +86,7 @@ function pitchEditWelcomeEmail({ name, creditCode, expiresLabel, creditUrl } = {
     '',
     'The code is checked on our server before any discount is applied.',
     '',
-    'The Blueprint is AED 5,499 pay in full, or Tamara where eligible, or 3 x AED 2,000, or 6 x AED 1,000. It includes 12 months of direct support, 1 private 30-minute kickoff call, and lifetime access to the core materials.',
+    'The Blueprint is AED 5,499 pay in full, or Tamara where eligible, or 3 x AED 2,000, or 6 x AED 1,000. It includes 12 months of training and direct support, 1 private 30-minute kickoff call, and the weekly paid job board.',
     '',
     'Jess',
     'Plump Marketing',
@@ -99,7 +99,7 @@ function pitchEditWelcomeEmail({ name, creditCode, expiresLabel, creditUrl } = {
     '<strong>Your personal credit code: ' + escapeHtml(creditCode) + '</strong><br>Valid until: ' + escapeHtml(expiresLabel),
     'Use this one-click link to apply the credit at checkout:<br><a href="' + escapeHtml(creditUrl) + '">' + escapeHtml(creditUrl) + '</a>',
     'The code is checked on our server before any discount is applied.',
-    'The Blueprint is AED 5,499 pay in full, or Tamara where eligible, or 3 x AED 2,000, or 6 x AED 1,000. It includes 12 months of direct support, 1 private 30-minute kickoff call, and lifetime access to the core materials.',
+    'The Blueprint is AED 5,499 pay in full, or Tamara where eligible, or 3 x AED 2,000, or 6 x AED 1,000. It includes 12 months of training and direct support, 1 private 30-minute kickoff call, and the weekly paid job board.',
   ]);
 
   return { subject, htmlContent, textContent };

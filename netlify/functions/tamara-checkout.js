@@ -83,10 +83,10 @@ exports.handler = async (event) => {
     shipping_amount: { amount: 0, currency: 'AED' },
     tax_amount: { amount: 0, currency: 'AED' },
     description: credit
-      ? 'The Dubai SMM Blueprint online education programme with Pitch Edit credit (AED 135)'
+      ? 'The Dubai Social Media Blueprint online education programme with Pitch Edit credit (AED 135)'
       : includePitchEdit
-        ? 'The Dubai SMM Blueprint online education programme + The Pitch Edit (AED 135)'
-        : 'The Dubai SMM Blueprint online education programme',
+        ? 'The Dubai Social Media Blueprint online education programme + The Pitch Edit (AED 135)'
+        : 'The Dubai Social Media Blueprint online education programme',
     country_code: 'AE',
     payment_type: 'PAY_BY_INSTALMENTS',
     instalments: 0,

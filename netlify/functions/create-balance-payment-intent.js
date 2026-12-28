@@ -9,7 +9,7 @@ exports.handler = async function(event, context) {
     const paymentIntent = await stripe.paymentIntents.create({
       amount: 450000, // AED 4,500 in fils (smallest currency unit)
       currency: 'aed',
-      description: 'The Dubai SMM Blueprint — Balance Payment',
+      description: 'The Dubai Social Media Blueprint — Balance Payment',
       automatic_payment_methods: { enabled: true },
     });
 

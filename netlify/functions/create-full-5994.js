@@ -1,4 +1,4 @@
-// The Dubai SMM Blueprint, this week's offer: Pay in Full, AED 5,994 today.
+// The Dubai Social Media Blueprint, this week's offer: Pay in Full, AED 5,994 today.
 // Called by payment.html (plan "full"). Uses the STRIPE_SECRET_KEY env variable.
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY, { apiVersion: '2024-06-20' });
 
@@ -23,7 +23,7 @@ exports.handler = async (event) => {
       currency: 'aed',
       customer: customer.id,
       receipt_email: email,
-      description: 'The Dubai SMM Blueprint, pay in full (October intake)',
+      description: 'The Dubai Social Media Blueprint, pay in full (October intake)',
       automatic_payment_methods: { enabled: true },
       metadata: { product: 'dubai-smm-blueprint', product_id: FULL_PRODUCT_ID, price_id: FULL_PRICE_ID, plan: 'full', offer: 'oct26-5994', intake: '2026-10-09', customer_name: name },
     });
